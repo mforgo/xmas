@@ -1,6 +1,6 @@
 /* ============================================================
-   Noel List — interactions
-   Depends on data.js (GIFTS, QUIZ, TRAITS, BUDGET_LABELS)
+   Noel List — interakce
+   Závisí na data.js (GIFTS, QUIZ, TRAITS, BUDGET_LABELS)
    ============================================================ */
 
 (function () {
@@ -22,7 +22,7 @@
   let activeCategory = "All";
   let results = [];
 
-  /* ---------- Cosy details: snow ---------- */
+  /* ---------- Sníh ---------- */
 
   function makeSnow() {
     if (reducedMotion) return;
@@ -43,7 +43,7 @@
     layer.innerHTML = html;
   }
 
-  /* ---------- Christmas countdown ---------- */
+  /* ---------- Odpočet do Vánoc ---------- */
 
   function initCountdown() {
     const ids = ["count-days", "count-hours", "count-mins", "count-secs"];
@@ -76,7 +76,7 @@
     window.setInterval(tick, 1000);
   }
 
-  /* ---------- Wishlist ---------- */
+  /* ---------- Seznam přání ---------- */
 
   function heartRow(priority) {
     return "♥".repeat(priority) + "♡".repeat(5 - priority);
@@ -91,7 +91,7 @@
     $("filters").innerHTML = categories
       .map(
         (category) =>
-          `<button class="filter-chip" type="button" data-category="${esc(category)}" aria-pressed="${category === activeCategory}">${esc(category)}</button>`
+          `<button class="filter-chip" type="button" data-category="${esc(category)}" aria-pressed="${category === activeCategory}">${category === "All" ? "Vše" : esc(category)}</button>`
       )
       .join("");
 
@@ -107,9 +107,9 @@
         .map((gift, index) => {
           const badge =
             activeCategory === "All" && index === 0
-              ? '<span class="gift-badge">Most wanted</span>'
+              ? '<span class="gift-badge">Nejvíc žádané</span>'
               : gift.priority >= 4
-                ? '<span class="gift-badge loved">Top loved</span>'
+                ? '<span class="gift-badge loved">Top favorit</span>'
                 : "";
 
           return `
@@ -122,9 +122,9 @@
               <div class="gift-benefit"><span aria-hidden="true">💡</span><span>${esc(gift.benefit)}</span></div>
               <div class="gift-card-foot">
                 <span class="gift-price">${esc(gift.price)}</span>
-                <a class="gift-link" href="${esc(gift.url)}" target="_blank" rel="noopener noreferrer" aria-label="Find ${esc(gift.name)} (opens in a new tab)">Find it →</a>
+                <a class="gift-link" href="${esc(gift.url)}" target="_blank" rel="noopener noreferrer" aria-label="Najít ${esc(gift.name)} (otevírá se v novém panelu)">Najít →</a>
               </div>
-              <div class="hearts" aria-label="${gift.priority} out of 5 hearts">${heartRow(gift.priority)}</div>
+              <div class="hearts" aria-label="${gift.priority} z 5 srdíček">${heartRow(gift.priority)}</div>
             </article>`;
         })
         .join("");
@@ -145,9 +145,10 @@
     paint();
   }
 
-  /* ---------- Quiz ---------- */
+  /* ---------- Kvíz ---------- */
 
   function renderQuiz() {
+    $("quiz-count").textContent = String(QUIZ.length);
     $("quiz-progress").innerHTML = QUIZ.map(
       () => '<div class="progress-segment"><span></span></div>'
     ).join("");
@@ -192,7 +193,7 @@
       $("results-empty").hidden = false;
       $("share-btn").hidden = true;
       $("results-sub").textContent =
-        "Take the quiz above to see your personal shortlist. 🎁";
+        "Spusť kvíz výše a uvidíš svůj osobní žebříček. 🎁";
       paintQuestion();
       document.getElementById("quiz").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
     });
@@ -212,14 +213,14 @@
 
   function paintQuestion() {
     const question = QUIZ[currentQuestion];
-    $("quiz-status").textContent = `Question ${currentQuestion + 1} of ${QUIZ.length}`;
+    $("quiz-status").textContent = `Otázka ${currentQuestion + 1} z ${QUIZ.length}`;
     $("question").textContent = question.question;
     $("question-hint").textContent = question.hint;
     $("back-btn").hidden = currentQuestion === 0;
     $("quiz-footer-note").textContent =
       currentQuestion === QUIZ.length - 1
-        ? "Last one — then the reveals!"
-        : "Pick the one that feels most like you";
+        ? "Poslední otázka — hned uvidíš výsledek!"
+        : "Vyber, co sedí nejvíc";
 
     $("answers").innerHTML = question.options
       .map(
@@ -234,12 +235,12 @@
     paintProgress();
   }
 
-  /* ---------- Matching engine ---------- */
+  /* ---------- Vyhodnocení ---------- */
 
   function formatList(items) {
     if (items.length <= 1) return items[0] || "";
-    if (items.length === 2) return `${items[0]} and ${items[1]}`;
-    return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+    if (items.length === 2) return `${items[0]} a ${items[1]}`;
+    return `${items.slice(0, -1).join(", ")} a ${items[items.length - 1]}`;
   }
 
   function scoreGifts() {
@@ -269,8 +270,7 @@
         .filter((item) => item.contribution > 0.05)
         .sort((a, b) => b.contribution - a.contribution);
 
-      // Fit is an average, not a total: a focused gift that matches strongly
-      // beats a gift that only matches on one of many traits.
+      // Průměr, ne součet: přesný zásah poráží dárek s pěti slabými shodami.
       const traitTotal = Object.values(gift.traits).reduce((sum, value) => sum + value, 0);
       const fit = traitTotal > 0 ? traitScore / traitTotal : 0;
       const priorityNudge = (gift.priority - 3) * 0.04;
@@ -312,30 +312,30 @@
     }, reducedMotion ? 0 : 350);
   }
 
-  /* ---------- Results ---------- */
+  /* ---------- Výsledky ---------- */
 
   function renderResults() {
     const winner = results[0];
     const reason =
       winner.reasons.length === 2
-        ? `You're drawn to ${formatList(winner.reasons)}, and this is the strongest match for both on your list.`
+        ? `Líbí se ti ${formatList(winner.reasons)} a přesně tohle umí tenhle dárek nejlíp.`
         : winner.reasons.length === 1
-          ? `You're drawn to ${winner.reasons[0]}, and this delivers it while being one of your most-loved wishes.`
-          : "It's a brilliant all-rounder from the list, and one of the most-loved things on it.";
+          ? `Líbí se ti ${winner.reasons[0]} a tenhle dárek to splní úplně přesně.`
+          : "Univerzální hit z tvého seznamu, který se hodí vždycky.";
 
     $("top-match").innerHTML = `
-      <div class="match-ring" style="--pct:${winner.pct}" role="img" aria-label="${winner.pct} percent match">
+      <div class="match-ring" style="--pct:${winner.pct}" role="img" aria-label="${winner.pct} procent shoda">
         <div class="match-ring-inner">
           <span aria-hidden="true">${esc(winner.emoji)}</span>
           <span class="match-score">${winner.pct}%</span>
         </div>
       </div>
       <div class="match-copy">
-        <p class="match-label">🎄 Your number one match</p>
+        <p class="match-label">🎄 Tvé číslo jedna</p>
         <h3 class="match-name">${esc(winner.name)}</h3>
         <p class="match-why">${esc(reason)}</p>
         <div class="match-benefit"><span aria-hidden="true">✨</span>${esc(winner.benefit)}</div>
-        <a class="btn btn-primary" href="${esc(winner.url)}" target="_blank" rel="noopener noreferrer">Find this gift →</a>
+        <a class="btn btn-primary" href="${esc(winner.url)}" target="_blank" rel="noopener noreferrer">Najít dárek →</a>
       </div>`;
 
     $("shortlist").innerHTML = results
@@ -343,8 +343,8 @@
       .map((gift, index) => {
         const why =
           gift.reasons.length > 0
-            ? `For your love of ${formatList(gift.reasons)}`
-            : "A lovely all-round pick";
+            ? `Pro tvůj zájem o ${formatList(gift.reasons)}`
+            : "Univerzální výběr";
 
         return `
           <li class="shortlist-item">
@@ -355,15 +355,15 @@
                 <span class="short-name">${esc(gift.name)}</span>
                 <span class="short-why">· ${esc(why)}</span>
               </div>
-              <div class="match-bar" role="img" aria-label="${gift.pct} percent match"><span style="width:${gift.pct}%"></span></div>
+              <div class="match-bar" role="img" aria-label="${gift.pct} procent shoda"><span style="width:${gift.pct}%"></span></div>
             </div>
             <span class="short-pct">${gift.pct}%</span>
-            <a class="short-link" href="${esc(gift.url)}" target="_blank" rel="noopener noreferrer" aria-label="Find ${esc(gift.name)} (opens in a new tab)">↗</a>
+            <a class="short-link" href="${esc(gift.url)}" target="_blank" rel="noopener noreferrer" aria-label="Najít ${esc(gift.name)} (otevírá se v novém panelu)">↗</a>
           </li>`;
       })
       .join("");
 
-    $("results-sub").textContent = `Based on your answers and a ${BUDGET_LABELS[winner.budget]} budget. Sorted for what you'd benefit from most. 🎁`;
+    $("results-sub").textContent = `Na základě tvých odpovědí a rozpočtu ${BUDGET_LABELS[winner.budget]}. Seřazeno podle toho, co ti nejvíc pomůže. 🎁`;
   }
 
   function celebrate() {
@@ -387,7 +387,7 @@
     }, 4200);
   }
 
-  /* ---------- Share ---------- */
+  /* ---------- Sdílení ---------- */
 
   let toastTimer;
   function toast(message) {
@@ -403,11 +403,11 @@
   async function shareResult() {
     if (!results.length) return;
     const winner = results[0];
-    const text = `My Christmas gift quiz says I need the ${winner.name} (${winner.pct}% match)! 🎄✨`;
+    const text = `Můj vánoční kvíz říká, že potřebuju ${winner.name} (${winner.pct}% shoda)! 🎄✨`;
 
     if (navigator.share) {
       try {
-        await navigator.share({ title: "My Christmas gift match", text, url: location.href });
+        await navigator.share({ title: "Můj vánoční dárek", text, url: location.href });
         return;
       } catch (error) {
         if (error && error.name === "AbortError") return;
@@ -416,13 +416,13 @@
 
     try {
       await navigator.clipboard.writeText(text + " " + location.href);
-      toast("Copied to clipboard — go drop some hints! 🎁");
+      toast("Zkopírováno — teď je čas to nadhodit rodině! 🎁");
     } catch (error) {
       toast(text);
     }
   }
 
-  /* ---------- Go ---------- */
+  /* ---------- Start ---------- */
 
   makeSnow();
   initCountdown();

@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="cs">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b2e22" />
     <meta
       name="description"
-      content="A festive Christmas wishlist with a fun quiz that finds the gifts you'll love most."
+      content="Veselý vánoční seznam přání s kvízem, který najde dárky, z kterých budeš mít největší radost."
     />
-    <title>Noel List · My Christmas Wishlist & Gift Quiz</title>
+    <title>Noel List · Můj vánoční seznam přání</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,20 +21,20 @@
   </head>
 
   <body>
-    <a class="skip-link" href="#wishlist">Skip to the wishlist</a>
+    <a class="skip-link" href="#wishlist">Přejít na seznam přání</a>
     <div class="snow" id="snow" aria-hidden="true"></div>
     <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
 
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="#top" aria-label="Noel List, back to top">
+        <a class="brand" href="#top" aria-label="Noel List, zpět nahoru">
           <span class="brand-mark" aria-hidden="true">🎁</span>
           <span>Noel<span class="brand-accent">List</span></span>
         </a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="#wishlist">Wishlist</a>
-          <a href="#quiz">Gift quiz</a>
-          <a href="#matches">My matches</a>
+        <nav class="nav" aria-label="Hlavní navigace">
+          <a href="#wishlist">Seznam přání</a>
+          <a href="#quiz">Kvíz</a>
+          <a href="#matches">Výsledky</a>
         </nav>
       </div>
     </header>
@@ -44,31 +44,31 @@
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="wrap hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow">✨ Christmas <span id="hero-year">2026</span> ✨</p>
+            <p class="eyebrow">✨ Vánoce <span id="hero-year">2026</span> ✨</p>
             <h1 id="hero-title">
-              My Christmas<br />
-              <span class="gold-text">Wishlist</span>
+              Můj vánoční<br />
+              <span class="gold-text">seznam přání</span>
             </h1>
             <p class="hero-sub">
-              A little list of things I'd love — and a very serious quiz to work
-              out which ones I'd actually use the most. 🎄
+              Seznam věcí, které by mi udělaly radost — a malý kvíz, který
+              zjistí, co mi vlastně pomůže nejvíc. Rodina může nadhazovat. 🎄
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#quiz">Find my perfect gift <span aria-hidden="true">→</span></a>
-              <a class="btn btn-ghost" href="#wishlist">See the list</a>
+              <a class="btn btn-primary" href="#quiz">Najít můj dárek <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#wishlist">Podívat se na seznam</a>
             </div>
           </div>
 
           <div class="hero-side">
             <div class="countdown-card" aria-live="polite">
-              <p class="countdown-title">Until Christmas</p>
+              <p class="countdown-title">Do Vánoc zbývá</p>
               <div class="countdown" id="countdown">
-                <div class="count-box"><strong id="count-days">--</strong><span>days</span></div>
-                <div class="count-box"><strong id="count-hours">--</strong><span>hours</span></div>
-                <div class="count-box"><strong id="count-mins">--</strong><span>mins</span></div>
-                <div class="count-box"><strong id="count-secs">--</strong><span>secs</span></div>
+                <div class="count-box"><strong id="count-days">--</strong><span>dní</span></div>
+                <div class="count-box"><strong id="count-hours">--</strong><span>hodin</span></div>
+                <div class="count-box"><strong id="count-mins">--</strong><span>minut</span></div>
+                <div class="count-box"><strong id="count-secs">--</strong><span>vteřin</span></div>
               </div>
-              <p class="countdown-note">Plenty of time to drop hints. 😉</p>
+              <p class="countdown-note">Čas na nadhazování ještě je. 😉</p>
             </div>
             <div class="hero-tree" aria-hidden="true">
               <span class="tree-star">✨</span>
@@ -83,16 +83,16 @@
         <div class="wrap">
           <div class="section-head">
             <div>
-              <p class="eyebrow">The good stuff</p>
-              <h2 id="wishlist-title">My wishlist</h2>
-              <p class="section-sub">Sorted with the most-loved things first — the ❤️ links go straight to a place to find them.</p>
+              <p class="eyebrow">To dobré</p>
+              <h2 id="wishlist-title">Můj seznam přání</h2>
+              <p class="section-sub">Nejdřív to, co mi sedne nejvíc. Každé ❤️ má odkaz, kde to najít.</p>
             </div>
-            <div class="wishlist-stat" aria-label="Number of wishes">
-              <strong id="gift-count">0</strong><span>wishes</span>
+            <div class="wishlist-stat" aria-label="Počet přání">
+              <strong id="gift-count">0</strong><span>přání</span>
             </div>
           </div>
 
-          <div class="filters" id="filters" role="group" aria-label="Filter wishlist by category"></div>
+          <div class="filters" id="filters" role="group" aria-label="Filtrovat seznam podle kategorie"></div>
           <div class="gift-grid" id="gift-grid"></div>
         </div>
       </section>
@@ -100,28 +100,28 @@
       <section class="section quiz-section" id="quiz" aria-labelledby="quiz-title">
         <div class="wrap quiz-wrap">
           <div class="quiz-intro">
-            <p class="eyebrow">A very important quiz</p>
-            <h2 id="quiz-title">Which gift is<br /><span class="gold-text">really me?</span></h2>
+            <p class="eyebrow">Velmi důležitý kvíz</p>
+            <h2 id="quiz-title">Jaký dárek<br /><span class="gold-text">jsem vlastně já?</span></h2>
             <p class="section-sub">
-              Six quick questions. No wrong answers — just a shortlist of the
-              gifts you'd get the most out of, and links to find them.
+              <span id="quiz-count">Pár</span> rychlých otázek. Žádné špatné odpovědi —
+              jen vtipný odhad toho, co mi opravdu pomůže. Rodina se může taky zasmát.
             </p>
             <ul class="quiz-perks">
-              <li><span aria-hidden="true">⚡</span> Takes about 30 seconds</li>
-              <li><span aria-hidden="true">🎯</span> Ranked by what suits you</li>
-              <li><span aria-hidden="true">🔁</span> Retake it any time</li>
+              <li><span aria-hidden="true">⚡</span> Hotovo za půl minuty</li>
+              <li><span aria-hidden="true">🎯</span> Seřazeno podle toho, co sedí</li>
+              <li><span aria-hidden="true">🔁</span> Kdykoliv znova</li>
             </ul>
           </div>
 
           <div class="quiz-card" id="quiz-card">
             <div class="quiz-progress" id="quiz-progress" aria-hidden="true"></div>
-            <div class="quiz-status" id="quiz-status">Question 1 of 6</div>
+            <div class="quiz-status" id="quiz-status">Otázka 1 z 5</div>
             <h3 class="question" id="question"></h3>
             <p class="question-hint" id="question-hint"></p>
-            <div class="answers" id="answers" role="group" aria-label="Answer options"></div>
+            <div class="answers" id="answers" role="group" aria-label="Možnosti odpovědi"></div>
             <div class="quiz-footer">
-              <button class="btn btn-text" type="button" id="back-btn" hidden>← Back</button>
-              <span class="quiz-footer-note" id="quiz-footer-note">Pick the one that feels most like you</span>
+              <button class="btn btn-text" type="button" id="back-btn" hidden>← Zpět</button>
+              <span class="quiz-footer-note" id="quiz-footer-note">Vyber, co sedí nejvíc</span>
             </div>
           </div>
         </div>
@@ -131,25 +131,25 @@
         <div class="wrap">
           <div class="section-head">
             <div>
-              <p class="eyebrow">Your results</p>
-              <h2 id="matches-title">Your gift matches</h2>
-              <p class="section-sub" id="results-sub">Take the quiz above to see your personal shortlist. 🎁</p>
+              <p class="eyebrow">Výsledky</p>
+              <h2 id="matches-title">Moje dárečky</h2>
+              <p class="section-sub" id="results-sub">Spusť kvíz výše a uvidíš svůj osobní žebříček. 🎁</p>
             </div>
-            <button class="btn btn-ghost" type="button" id="share-btn" hidden>Share my result</button>
+            <button class="btn btn-ghost" type="button" id="share-btn" hidden>Sdílet výsledek</button>
           </div>
 
           <div id="results-empty" class="results-empty">
             <span class="empty-icon" aria-hidden="true">🎁</span>
-            <p>Your perfect presents are waiting…</p>
-            <a class="btn btn-primary" href="#quiz">Start the quiz →</a>
+            <p>Tvoje ideální dárky teprve čekají…</p>
+            <a class="btn btn-primary" href="#quiz">Spustit kvíz →</a>
           </div>
 
           <div id="results" hidden>
             <article class="top-match" id="top-match"></article>
-            <h3 class="shortlist-title">The rest of your shortlist</h3>
+            <h3 class="shortlist-title">Zbytek žebříčku</h3>
             <ol class="shortlist" id="shortlist"></ol>
             <div class="results-actions">
-              <button class="btn btn-primary" type="button" id="retake-btn">↻ Retake the quiz</button>
+              <button class="btn btn-primary" type="button" id="retake-btn">↻ Zkusit znova</button>
             </div>
           </div>
         </div>
@@ -158,8 +158,8 @@
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <p>Made with 🎄 and a lot of hinting.</p>
-        <a href="#top">Back to the top ↑</a>
+        <p>Uděláno s 🎄 a spoustou nadhazování.</p>
+        <a href="#top">Zpět nahoru ↑</a>
       </div>
     </footer>
 

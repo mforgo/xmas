@@ -1,62 +1,58 @@
 # 🎄 Noel List
 
-A festive, phone-friendly Christmas wishlist with a fun quiz that ranks gifts by what you'd benefit from most — with links to find each one.
+Veselý vánoční seznam přání, který funguje v mobilu i na počítači. Obsahuje vtipný kvíz pro celou rodinu a žebříček dárků seřazený podle toho, co ti nejvíc pomůže. Každý dárek má odkaz, kde ho najít.
 
-No build tools, no dependencies, no framework. Just HTML, CSS and vanilla JavaScript.
+Žádné build nástroje, žádné závislosti, žádný framework. Jen HTML, CSS a čistý JavaScript.
 
-## What's inside
+## Co tu je
 
-- **Wishlist** — gifts sorted with the most-loved first, ❤️ badges, category filters and a "Find it" link on every card.
-- **Quiz** — six playful multiple-choice questions (including budget).
-- **Smart matching** — scores every gift against your answers, your love rating and your budget, then shows your number one match plus a shortlist with "why this fits" notes.
-- **Festive extras** — snowfall, countdown to Christmas, confetti on results, share button.
-- **Responsive & accessible** — mobile-first layout, keyboard-friendly, and respects `prefers-reduced-motion`.
+- **Seznam přání** — nejžádanější věci nahoře, srdíčka, filtry podle kategorií a odkaz „Najít →" u každého dárku.
+- **Kvíz pro rodinu** — pár vtipných otázek (včetně rozpočtu) s confetti po výsledku.
+- **Chytré vyhodnocení** — každý dárek dostane skóre podle tvých odpovědí, oblíbenosti a rozpočtu. Výsledek ukáže číslo jedna plus užší žebříček s vysvětlením.
+- **Vánoční atmosféra** — sníh, odpočet do Vánoc, zlatá/červená/zelená, tlačítko na sdílení.
+- **Responsivní a přístupné** — mobilní layout, ovládání z klávesnice a respektování `prefers-reduced-motion`.
 
-## Run it locally
+## Spuštění lokálně
 
-Open `index.html` in a browser, or serve the folder:
+Otevři `index.html` v prohlížeči, nebo spusť:
 
 ```bash
 cd christmas-wishlist
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
+Pak otevři http://localhost:8000.
 
-## Make it yours
+## Jak si to upravit
 
-Almost everything you'll want to change lives in **`data.js`**:
+Většinu věcí najdeš v souboru **`data.js`**:
 
-- `GIFTS` — rename gifts, change emoji, category, price, note and priority.
-  - `priority: 1–5` controls the heart rating and pushes favourites up the wishlist.
-  - `traits` are scores from `0` to `3` for: `cozy`, `tech`, `creative`, `playful`, `selfcare`, `foodie`. Higher means "this gift suits this vibe more".
-  - `url` is the link on the **Find it →** button. The defaults search Google Shopping; paste exact product URLs here if you know them.
-  - `benefit` is the "what you'd gain" line shown on cards and results — great for the "what would benefit me most" angle.
-- `QUIZ` — edit questions and answers. Each answer can add `traits` (e.g. `{ cozy: 3 }`) or set a `budget` of `low`, `mid`, `high` or `any`. The last question must stay the budget question.
-- `TRAITS` / `BUDGET_LABELS` — the human-readable words used in the results.
+- `GIFTS` — názvy, emoji, kategorie, cena, poznámka a priorita.
+  - `priority: 1–5` řídí počet srdíček a pořadí v seznamu.
+  - `traits` jsou skóre `0–3` pro: `cozy`, `tech`, `creative`, `playful`, `selfcare`, `foodie`. Čím vyšší číslo, tím víc dárek sedí dané náladě.
+  - `url` je odkaz na tlačítku „Najít →". Výchozí hodnoty hledají v Google Shopping, můžeš ale vložit přesný odkaz na produkt.
+  - `benefit` je věta „co ti to přinese" — zobrazuje se na kartě i ve výsledku.
+- `QUIZ` — otázky a odpovědi. Každá odpověď může přidat `traits` (např. `{ playful: 3 }`) nebo nastavit `budget` (`low`, `mid`, `high`, `any`). Poslední otázka musí zůstat rozpočtová.
+- `TRAITS` / `BUDGET_LABELS` — české popisky použité ve výsledcích.
 
-Colours and fonts are at the top of `styles.css` in `:root`.
+Když změníš `category` u dárku, filtr se aktualizuje sám. Barvy a fonty jsou nahoře v `styles.css` v `:root`.
 
-### Adding or removing categories
-
-Categories are read automatically from the gifts, so just change a gift's `category` and the filter chips update themselves.
-
-## 🚀 Live site
+## 🚀 Živý web
 
 **https://mforgo.github.io/xmas/**
 
-Deployment is automatic: `.github/workflows/static.yml` deploys the root of this repository to GitHub Pages on every push to `master`. The `.nojekyll` file makes sure all files are served as-is.
+Nasazení je automatické: `.github/workflows/static.yml` publikuje kořen repozitáře na GitHub Pages při každém pushe na `master`. Soubor `.nojekyll` zajišťuje, že se vše soubory servírují bez úprav.
 
-To update the site, edit `data.js` (or the HTML/CSS), then:
+Když chceš něco změnit, uprav `data.js` (případně HTML/CSS) a pak:
 
 ```bash
 git add .
-git commit -m "Update wishlist"
+git commit -m "Upravit seznam přání"
 git push origin master
 ```
 
-The new version goes live after the Actions workflow finishes (~1 minute). You can watch it under the **Actions** tab.
+Nová verze je live zhruba za minutu. Průběh uvidíš v záložce **Actions**.
 
-## Sharing the link
+## Sdílení výsledku
 
-The **Share my result** button uses the device share sheet on phones, and copies the result to the clipboard on laptops. Works on GitHub Pages over HTTPS.
+Tlačítko **Sdílet výsledek** použije sdílecí panel na mobilu, na počítači zkopíruje výsledek do schránky.
