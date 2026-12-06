@@ -935,13 +935,29 @@ const QUIZ = [
   },
   {
     id: "budget",
-    question: "A kolik do toho rodina může dát?",
-    hint: "Pravdivě. Účetní úřad to nevidí.",
+    question: "Jak hluboko letos do peněženky?",
+    hint: "Pravdivě. Rodinný účetní úřad to nevidí — a stejně se to dozví.",
     options: [
-      { label: "Tři koruny a jízdenka", emoji: "💸", budget: "low" },
-      { label: "Tisícovka z autora", emoji: "💳", budget: "mid" },
-      { label: "Táta řekl: ať to není malý", emoji: "💎", budget: "high" },
-      { label: "Překvap mě, rozhodnu se zítra", emoji: "🎁", budget: "any" },
+      {
+        label: "Do pětistovky, zbytek doženeme cukrovím",
+        emoji: "🍪",
+        budget: "low",
+      },
+      {
+        label: "Do patnácti stovek, ať to nevypadá lacině",
+        emoji: "💳",
+        budget: "mid",
+      },
+      {
+        label: "Nad patnáct stovek, Vánoce jsou jen jednou za rok",
+        emoji: "💎",
+        budget: "high",
+      },
+      {
+        label: "Nevím, rozpočet je státní tajemství",
+        emoji: "🕵️",
+        budget: "any",
+      },
     ],
   },
 ];
