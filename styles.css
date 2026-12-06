@@ -591,18 +591,33 @@ a {
   color: var(--red);
 }
 
-.gift-emoji {
+.gift-photo {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 66px;
-  height: 66px;
-  border-radius: 18px;
-  font-size: 2.1rem;
+  width: calc(100% + 8px);
+  aspect-ratio: 4 / 3;
+  margin: -4px -4px 16px;
+  border-radius: 16px;
+  overflow: hidden;
   background: var(--cream-deep);
-  margin-bottom: 16px;
 }
 
-.is-top .gift-emoji {
+.gift-photo-fallback {
+  font-size: 2.6rem;
+}
+
+.gift-photo-img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.is-top .gift-photo {
   background: #ffe1e5;
 }
 
@@ -912,11 +927,27 @@ a {
   place-items: center;
   font-size: clamp(3.2rem, 7vw, 5rem);
   position: relative;
+  overflow: hidden;
+}
+
+.match-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 14px;
+  border-radius: 50%;
 }
 
 .match-score {
   position: absolute;
-  bottom: 10px;
+  z-index: 2;
+  bottom: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(5, 26, 19, 0.72);
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 900;
@@ -997,7 +1028,8 @@ a {
   color: var(--red);
 }
 
-.short-emoji {
+.short-thumb {
+  position: relative;
   font-size: 1.7rem;
   display: grid;
   place-items: center;
@@ -1005,6 +1037,17 @@ a {
   height: 46px;
   border-radius: 13px;
   background: var(--cream-deep);
+  overflow: hidden;
+}
+
+.short-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
 }
 
 .short-body {
@@ -1256,9 +1299,10 @@ a {
     padding: 12px;
   }
 
-  .short-emoji {
+  .short-thumb {
     width: 40px;
     height: 40px;
+    border-radius: 11px;
   }
 
   .short-why {

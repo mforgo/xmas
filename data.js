@@ -5,17 +5,11 @@
    - `traits` tells the quiz how strongly each gift matches a vibe.
      Available traits: cozy, tech, creative, playful, selfcare, foodie.
      Values are 0-3. Higher = stronger match.
-   - `url` is the "find it" link. `shop()` searches Google Shopping for
-     products, `search()` searches Google for services and memberships.
+   - `url` is a direct link to the product or official page.
+   - `image` is a local product photo in the `images/` folder.
    - `band` is the price band used by the quiz budget question:
      "low" (under ~500 Kč), "mid" (~500-1500 Kč), "high" (1500 Kč+).
 ------------------------------------------------------------------- */
-
-const shop = (query) =>
-  "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(query);
-
-const search = (query) =>
-  "https://www.google.com/search?q=" + encodeURIComponent(query);
 
 const TRAITS = {
   cozy: "útulné pohodlí",
@@ -38,7 +32,8 @@ const GIFTS = [
     note: "Zásoba dobré maté, aby doma nikdy nebylo prázdno.",
     benefit: "Ranní rituál, který nastartuje bez kávy.",
     traits: { foodie: 3, cozy: 1, selfcare: 1 },
-    url: shop("sypaná yerba mate"),
+    url: "https://www.cajova-zahrada.cz/mate-green/",
+    image: "images/yerba-mate.jpg",
   },
   {
     id: "cajove-bedynky",
@@ -52,6 +47,7 @@ const GIFTS = [
     benefit: "Každé tři měsíce nová bedýnka čaje domů. 🎁",
     traits: { cozy: 3, foodie: 3, selfcare: 1 },
     url: "https://cajovebedynky.cz/odebirej-bedynky/",
+    image: "images/cajove-bedynky.jpg",
   },
   {
     id: "yerba-sampler",
@@ -64,7 +60,8 @@ const GIFTS = [
     note: "Více druhů najednou — zjistit, které maté sedne.",
     benefit: "Najít si svou oblíbenou chuť bez dlouhého hledání.",
     traits: { foodie: 3, playful: 1 },
-    url: shop("ochutnávka yerba mate balíček"),
+    url: "https://www.muudlabs.cz/testerset-yerba-mate/",
+    image: "images/yerba-sampler.jpg",
   },
   {
     id: "cajovy-poukaz",
@@ -77,7 +74,8 @@ const GIFTS = [
     note: "Když přijde chuť na čaj, ale ne na výběr.",
     benefit: "Svoboda vybrat si čaje podle momentální nálady.",
     traits: { cozy: 2, foodie: 2 },
-    url: "https://cajovebedynky.cz/eshop",
+    url: "https://cajovebedynky.cz/darkovy-poukaz/",
+    image: "images/cajovy-poukaz.jpg",
   },
 
   {
@@ -92,6 +90,7 @@ const GIFTS = [
     benefit: "Celý rok tréninků, tatami a lidí, kteří tě posunou.",
     traits: { playful: 3, selfcare: 2 },
     url: "https://uskjudo.cz/prispevky/",
+    image: "images/judo-folimanka.jpg",
   },
   {
     id: "judo-dummy",
@@ -104,7 +103,8 @@ const GIFTS = [
     note: "Vinylová figurína na opakování hodů bez partnera.",
     benefit: "Technika doma, kdykoliv je chuť — bez čekání na dojo.",
     traits: { playful: 3, selfcare: 2 },
-    url: shop("judo grappling throwing dummy"),
+    url: "https://www.fighter-shop.cz/treninkovi-panaci/5860-danrho-treninkovy-panak-dummy-337330020.html",
+    image: "images/judo-dummy.jpg",
   },
   {
     id: "judo-bands",
@@ -117,7 +117,8 @@ const GIFTS = [
     note: "Elastické pásy na uchikomi a tahy bez partnera.",
     benefit: "Levný a rychlý způsob, jak procvičit hody v kuchyni.",
     traits: { playful: 3, selfcare: 1 },
-    url: shop("judo resistance bands uchikomi training"),
+    url: "https://www.fighter-shop.cz/posilovani/14129-odporova-guma-venum-challenger-modra-3611441597409.html",
+    image: "images/judo-bands.jpg",
   },
   {
     id: "garden-mats",
@@ -130,7 +131,8 @@ const GIFTS = [
     note: "Voděodolné puzzle tatami na trénink venku.",
     benefit: "Vlastní tatami na zahradě — padání bez obav o trávník.",
     traits: { playful: 3, selfcare: 2 },
-    url: shop("outdoor judo tatami puzzle mat weatherproof"),
+    url: "https://www.fighter-shop.cz/tatami-puzzle/13318-tatami-judo-puzzle-2-cm-cerno-sede.html",
+    image: "images/garden-mats.jpg",
   },
 
   {
@@ -144,7 +146,8 @@ const GIFTS = [
     note: "Top-tier noise cancelling od Sony. Ticho, když je třeba.",
     benefit: "Soustředění a klid v čemkoliv — vlak, kancelář, byt.",
     traits: { selfcare: 3, tech: 2, cozy: 1 },
-    url: shop("Sony WH-1000XM6"),
+    url: "https://www.datart.cz/sluchatka-sony-wh-1000xm6-noise-cancelling-prodlouzena-zaruka-zdarma-po-registraci-wh1000xm6b-ce7-cerna",
+    image: "images/sony-xm6.jpg",
   },
   {
     id: "robot-arm",
@@ -157,7 +160,8 @@ const GIFTS = [
     note: "Pokročilá robotická ruka s 6 stupni volnosti a depth kamerou.",
     benefit: "Více stupňů volnosti a reálné úlohy, ne jen kroužení serva.",
     traits: { tech: 3, creative: 2, playful: 1 },
-    url: shop("6DOF ROS2 robot arm depth camera kit"),
+    url: "https://botland.cz/roboticke-paze/29562-rebot-arm-b601-dm-sada-robotickeho-ramene-s-chapadlem-6-1-dof-seeedstudio-100065783-4570056916380.html",
+    image: "images/robot-arm.jpg",
   },
   {
     id: "thermal-camera",
@@ -170,7 +174,8 @@ const GIFTS = [
     note: "FLIR Lepton / Seek modul na hledání horkých míst na deskách.",
     benefit: "Vidět problém dřív, než začne kouřit.",
     traits: { tech: 3, creative: 2 },
-    url: shop("thermal imaging camera module FLIR Lepton electronics"),
+    url: "https://www.laskakit.cz/melexis-mlx90641-termokamera-16--12px-55--x35",
+    image: "images/thermal-camera.jpg",
   },
   {
     id: "fpga-board",
@@ -183,7 +188,8 @@ const GIFTS = [
     note: "Hardware, který se dá přeprogramovat. Žádné Arduino starter balíčky.",
     benefit: "Vlastní logika přímo v křemíku — pro pokročilé hrátky.",
     traits: { tech: 3, creative: 3 },
-    url: shop("FPGA development board Zynq iCE40"),
+    url: "https://botland.cz/fpga-moduly-a-sady/29037-ax7020-vyvojova-deska-soc-amd-zynq-7000-xc7z020-5904422389086.html",
+    image: "images/fpga-board.jpg",
   },
 
   {
@@ -197,7 +203,8 @@ const GIFTS = [
     note: "Čistý kreatin. Žádné elektrolyty, jen to, co funguje.",
     benefit: "Víc síly a lepší regenerace po tréninku.",
     traits: { selfcare: 3, playful: 1 },
-    url: shop("creatine monohydrate"),
+    url: "https://gymbeam.cz/100-kreatin-monohydrat-gymbeam.html",
+    image: "images/creatine.jpg",
   },
   {
     id: "omega",
@@ -210,7 +217,8 @@ const GIFTS = [
     note: "Kapsle nebo tekuté omega s dobrým poměrem EPA/DHA.",
     benefit: "Malý denní zvyk, který se dlouhodobě vyplatí.",
     traits: { selfcare: 3, cozy: 1 },
-    url: shop("omega 3 EPA DHA supplement"),
+    url: "https://gymbeam.cz/omega-3-gym-beam.html",
+    image: "images/omega.jpg",
   },
   {
     id: "massage-gun",
@@ -223,7 +231,8 @@ const GIFTS = [
     note: "Na svaly po judu — foam roller už doma je, pistole ne.",
     benefit: "Rychlé uvolnění svalů bez cesty k masérovi.",
     traits: { selfcare: 3, playful: 1 },
-    url: shop("masážní pistole"),
+    url: "https://gymbeam.cz/masazni-pistole-vi-black-gymbeam.html",
+    image: "images/massage-gun.jpg",
   },
   {
     id: "sport-diagnostika",
@@ -236,7 +245,8 @@ const GIFTS = [
     note: "Laktátový test / VO₂max, aby trénink dával smysl.",
     benefit: "Zjistit reálnou výkonnost a trénovat chytřeji.",
     traits: { selfcare: 2, tech: 1, playful: 1 },
-    url: search("sportovní diagnostika Praha laktátový test VO2max"),
+    url: "https://www.betri.cz/diagnostika.html",
+    image: "images/sport-diagnostika.jpg",
   },
 
   {
@@ -250,7 +260,8 @@ const GIFTS = [
     note: "Klasická technická kniha od Okana a Sata.",
     benefit: "Hody, které si člověk v klidu rozebere i bez tatami.",
     traits: { playful: 2, creative: 1, selfcare: 1, cozy: 1 },
-    url: shop("Best Judo book Okano Sato"),
+    url: "https://www.amazon.de/dp/0870117866",
+    image: "images/book-judo.jpg",
   },
   {
     id: "book-art-of-learning",
@@ -263,7 +274,8 @@ const GIFTS = [
     note: "Josh Waitzkin o tom, jak se opravdu učit mistrům.",
     benefit: "Pochopení, jak zlepšovat cokoliv — včetně juda.",
     traits: { creative: 2, selfcare: 2, playful: 1, cozy: 1 },
-    url: shop("The Art of Learning Josh Waitzkin"),
+    url: "https://www.martinus.cz/501695-the-art-of-learning/kniha",
+    image: "images/book-art-of-learning.jpg",
   },
   {
     id: "book-voucher",
@@ -276,7 +288,8 @@ const GIFTS = [
     note: "Když se má vybrat kniha podle nálady v knihkupectví.",
     benefit: "Výběr, který se nepletle s žádným seznamem.",
     traits: { creative: 2, cozy: 2 },
-    url: search("dárkový poukaz knihkupectví"),
+    url: "https://www.martinus.cz/darkove-slevove-poukazky",
+    image: "images/book-voucher.jpg",
   },
 
   {
@@ -290,7 +303,8 @@ const GIFTS = [
     note: "Rychlé USB-C úložiště na projekty a zálohy.",
     benefit: "Data v bezpečí a přenosná mezi notebooky.",
     traits: { tech: 3, selfcare: 1 },
-    url: shop("portable SSD 1TB USB-C"),
+    url: "https://www.datart.cz/ssd-externi-samsung-t7-shield-1tb-mu-pe1t0r-eu-modry.html",
+    image: "images/portable-ssd.jpg",
   },
   {
     id: "calabasa-set",
@@ -303,7 +317,8 @@ const GIFTS = [
     note: "Dvoustěnná nerezová kalabasa 240–300 ml s rozebíratelnou bombillou.",
     benefit: "Maté vydrží horké a bombilla se dá pořádně vyčistit.",
     traits: { foodie: 3, cozy: 2, creative: 1 },
-    url: shop("dvoustěnná nerezová kalabasa rozebíratelná bombilla"),
+    url: "https://www.cajova-zahrada.cz/mate-set-felix-kalabasa-a-bombila/",
+    image: "images/calabasa-set.jpg",
   },
   {
     id: "nas",
@@ -316,7 +331,8 @@ const GIFTS = [
     note: "Vlastní síťové úložiště na data, zálohy a domácí servery.",
     benefit: "Všechno na jednom místě a pod tvou kontrolou.",
     traits: { tech: 3, selfcare: 1 },
-    url: shop("NAS 2-bay network storage"),
+    url: "https://www.datart.cz/datove-uloziste-nas-synology-diskstation-ds223j-ds223j-bile",
+    image: "images/nas.jpg",
   },
   {
     id: "kbus-transceiver",
@@ -329,7 +345,8 @@ const GIFTS = [
     note: "TH3122.4 / MCP2004 / MCP2025 na UART či USB. Čtení komfortní elektroniky R50.",
     benefit: "Dveře, okna, rychlost i volant přes Raspberry Pi nebo ESP32.",
     traits: { tech: 3, creative: 2 },
-    url: shop("K-bus I-Bus transceiver TH3122.4 MCP2004 USB"),
+    url: "https://www.electrokit.com/en/lin-bus-breakout-board",
+    image: "images/kbus-transceiver.jpg",
   },
   {
     id: "usb-can",
@@ -342,7 +359,8 @@ const GIFTS = [
     note: "CANable / USBtin se SocketCAN — can0, candump, python-can.",
     benefit: "Živá CAN data v Linuxu bez drahé vývojky.",
     traits: { tech: 3, creative: 2 },
-    url: shop("CANable USBtin USB to CAN adapter SocketCAN"),
+    url: "https://openlightlabs.com/products/canable-2-0",
+    image: "images/usb-can.jpg",
   },
   {
     id: "dc-dc",
@@ -355,7 +373,8 @@ const GIFTS = [
     note: "Automotive step-down 5V/3–5A s ochranou + Add-a-Circuit Mini/ATO.",
     benefit: "Raspberry Pi v autě nepřepadne při startování ani nevybije baterii.",
     traits: { tech: 3, selfcare: 1 },
-    url: shop("automotive 12V to 5V 5A DC DC step down add a circuit"),
+    url: "https://www.laskakit.cz/laskakit-ap63300-step-down-menic-5-5-32v-5v-3a/",
+    image: "images/dc-dc.jpg",
   },
   {
     id: "obdlink",
@@ -368,7 +387,8 @@ const GIFTS = [
     note: "Rychlý adaptér pro ISO 9141-2 i CAN s ochranou proti vybití baterie.",
     benefit: "Živá data i chybové kódy, když se auto chová divně.",
     traits: { tech: 3, selfcare: 1 },
-    url: shop("OBDLink CX OBDLink MX+"),
+    url: "https://bevtolto.hu/webshop/kiegeszitoek/obdlink-cx-bluetooth/",
+    image: "images/obdlink.jpg",
   },
   {
     id: "r50-mount",
@@ -381,7 +401,8 @@ const GIFTS = [
     note: "Magnetický / MagSafe / Qi2 držák do spáry vedle centrálního tachometru, Cravenspeed styl.",
     benefit: "Telefon drží i v zatáčce a nepotřebuje kulatou mřížku ventilace.",
     traits: { tech: 2, cozy: 1, selfcare: 1 },
-    url: shop("Cravenspeed Mini R50 magnetic phone mount"),
+    url: "https://www.cravenspeed.com/the-gemini-phone-mount-for-mini-cooper-r50-analog-cluster-magnet",
+    image: "images/r50-mount.jpg",
   },
   {
     id: "book-sisyphus",
@@ -394,7 +415,8 @@ const GIFTS = [
     note: "Albert Camus a otázka, proč vůbec posouvat kámen.",
     benefit: "Filozofie, která se hodí i po šestém opakování hodu.",
     traits: { creative: 2, selfcare: 2 },
-    url: shop("Mýtus o Sisyfovi Albert Camus"),
+    url: "https://www.martinus.cz/81525-mytus-o-sisyfovi/kniha",
+    image: "images/book-sisyphus.jpg",
   },
   {
     id: "book-sublime",
@@ -407,7 +429,8 @@ const GIFTS = [
     note: "Nejvíc žádaná kniha ze seznamu. O tom, jak se stát nepřehlédnutelným.",
     benefit: "Příručka, která se čte dvakrát — jednou pro sebe, jednou pro poznámky.",
     traits: { creative: 2, selfcare: 2, playful: 1 },
-    url: shop("Sublime Robert Greene"),
+    url: "https://www.megaknihy.cz/nezarazeno/26962956-law-of-the-sublime.html",
+    image: "images/book-sublime.jpg",
   },
   {
     id: "book-ted-chiang",
@@ -420,7 +443,8 @@ const GIFTS = [
     note: "Ted Chiang a jeho povídky o kódu, jazyku a rozhodnutích.",
     benefit: "Sci-fi, po které se člověk dívá na software jinýma očima.",
     traits: { creative: 3, tech: 2 },
-    url: shop("Životní cyklus softwarových objektů Ted Chiang"),
+    url: "https://www.martinus.cz/724701-vydech/kniha",
+    image: "images/book-ted-chiang.jpg",
   },
   {
     id: "book-axiomatic",
@@ -433,7 +457,8 @@ const GIFTS = [
     note: "Sbírka povídek, co matematiku dělá napínavější než detektivku.",
     benefit: "Tvrdé sci-fi, které se neomlouvá za složitost.",
     traits: { creative: 3, tech: 2 },
-    url: shop("Greg Egan Axiomatic"),
+    url: "https://www.martinus.cz/1003075-axiomat/kniha",
+    image: "images/book-axiomatic.jpg",
   },
   {
     id: "book-permutation-city",
@@ -446,7 +471,8 @@ const GIFTS = [
     note: "Permutation City. Mrak, identity a minimum těla.",
     benefit: "Kniha, po které se přemýšlí o tom, co je vlastně „já\".",
     traits: { creative: 3, tech: 2 },
-    url: shop("Greg Egan Město permutací Permutation City"),
+    url: "https://www.martinus.cz/279699-permutation-city/kniha",
+    image: "images/book-permutation-city.jpg",
   },
   {
     id: "book-alignment",
@@ -459,7 +485,8 @@ const GIFTS = [
     note: "Brian Christian o tom, jak naučit stroje dělat to, co chceme.",
     benefit: "Most mezi robotikou a otázkou, zda máme cíle správně nastavené.",
     traits: { tech: 3, creative: 2 },
-    url: shop("Problém zarovnání Brian Christian"),
+    url: "https://www.martinus.cz/1239557-the-alignment-problem/kniha",
+    image: "images/book-alignment.jpg",
   },
   {
     id: "book-superintelligence",
@@ -472,7 +499,8 @@ const GIFTS = [
     note: "Nick Bostrom: Cesty, nebezpečí, strategie.",
     benefit: "Když už se staví roboti, aspoň se ví, co se může pokazit.",
     traits: { tech: 3, creative: 2 },
-    url: shop("Superinteligence Cesty nebezpečí strategie Nick Bostrom"),
+    url: "https://www.martinus.cz/717191-superintelligence/kniha",
+    image: "images/book-superintelligence.jpg",
   },
   {
     id: "book-human-compatible",
@@ -485,7 +513,8 @@ const GIFTS = [
     note: "Stuart Russell a AI, která by nás měla poslouchat doopravdy.",
     benefit: "Střízlivý protiklad k panice i k hype.",
     traits: { tech: 3, creative: 1 },
-    url: shop("Human Compatible Stuart Russell"),
+    url: "https://www.megaknihy.cz/humanitni-vedy/5730133-human-compatible.html",
+    image: "images/book-human-compatible.jpg",
   },
   {
     id: "book-miniatures",
@@ -498,7 +527,8 @@ const GIFTS = [
     note: "Mathematical and Algorithmic Applications of Linear Algebra.",
     benefit: "Krásné důkazy, co se dají přečíst i bez tužky.",
     traits: { tech: 3, creative: 3 },
-    url: shop("Thirty-three Miniatures linear algebra"),
+    url: "https://www.amazon.de/dp/0821849778",
+    image: "images/book-miniatures.jpg",
   },
   {
     id: "book-proofs",
@@ -511,7 +541,8 @@ const GIFTS = [
     note: "Proofs from THE BOOK — sbírka nejhezčích matematických důkazů.",
     benefit: "Každá kapitola je malý „eureka\" moment.",
     traits: { tech: 3, creative: 3 },
-    url: shop("Důkazy z Knihy Proofs from THE BOOK"),
+    url: "https://www.martinus.cz/3971747-proofs-from-the-book/kniha",
+    image: "images/book-proofs.jpg",
   },
   {
     id: "tea-pet-yixing",
@@ -524,7 +555,8 @@ const GIFTS = [
     note: "Neglazovaná Zisha hlína — Jin Chan, Pixiu, želva nebo spící kočka. Pije čaj a tmavne.",
     benefit: "Mazlíček, který se časem vyvíjí, jako dobrý čaj.",
     traits: { cozy: 2, creative: 3, playful: 1 },
-    url: shop("Yixing Zisha tea pet Jin Chan Pixiu želva"),
+    url: "https://www.taocajovna.cz/produkt/ohniva-koza-cajovy-duch-z-yixing-kameniny/",
+    image: "images/tea-pet-yixing.jpg",
   },
   {
     id: "tea-pet-thermo",
@@ -537,7 +569,8 @@ const GIFTS = [
     note: "Figurka po polití vodou nad 45–60 °C změní barvu, nebo vystříkne pramínek.",
     benefit: "Rychlý vizuální teploměr a zábava na stole.",
     traits: { playful: 3, cozy: 1, creative: 1 },
-    url: shop("termochromatický tea pet pee pee boy krab"),
+    url: "https://arteamony.com/en/products/tea-ceremony-figurine-snout",
+    image: "images/tea-pet-thermo.jpg",
   },
   {
     id: "tea-tray-bamboo",
@@ -550,7 +583,8 @@ const GIFTS = [
     note: "27 × 14 cm s vyjímatelnou mřížkou a skrytým zásobníkem na vodu.",
     benefit: "Přelitá maté ani oplachy nevezmou půl stolu.",
     traits: { cozy: 2, creative: 2, foodie: 1 },
-    url: shop("čajové moře bambus mini 27x14"),
+    url: "https://www.obchodcajem.net/cajove-more-m02-male/",
+    image: "images/tea-tray-bamboo.jpg",
   },
   {
     id: "tea-tray-stone",
@@ -563,7 +597,8 @@ const GIFTS = [
     note: "Kameninový / břidlicový tácek s hadičkou. Nezničitelná alternativa k bambusu.",
     benefit: "Minimalistický setup, co nepraská vlhkostí.",
     traits: { cozy: 2, creative: 2 },
-    url: shop("břidlicový gongfu tácek s odtokovou hadičkou"),
+    url: "https://www.taocajovna.cz/produkt/sedy-keramicky-podnos-na-caj-cajove-more/",
+    image: "images/tea-tray-stone.jpg",
   },
   {
     id: "calabasa-mat",
@@ -576,7 +611,8 @@ const GIFTS = [
     note: "Korková nebo kožená (posamate) podložka pod tykev.",
     benefit: "Kalabasa neklouže a nezanechává mokré kruhy.",
     traits: { cozy: 1, foodie: 1 },
-    url: shop("korková podložka pod kalabasu posamate"),
+    url: "https://www.alza.cz/zeller-podtacky-korek-sada-6-ks-prumer-9-5-cm-d12313037.htm",
+    image: "images/calabasa-mat.jpg",
   },
   {
     id: "gaiwan-travel",
@@ -589,7 +625,8 @@ const GIFTS = [
     note: "Gaiwan 120 ml + 3 šálky + sléváček v pevném zip pouzdře.",
     benefit: "Gongfu cha na koleji i ve vlaku mezi Prahou a Františkovými Lázněmi.",
     traits: { cozy: 2, creative: 2, foodie: 1 },
-    url: shop("cestovní sada gaiwan 120 ml 3 šálky sléváček"),
+    url: "https://www.taocajovna.cz/produkt/gaiwan-s-miskami-v-cestovnim-obalu-bledemodry-celadon/",
+    image: "images/gaiwan-travel.jpg",
   },
   {
     id: "chabu-cloth",
@@ -602,7 +639,8 @@ const GIFTS = [
     note: "Lněný nebo bambusový běhoun na suchou přípravu čaje.",
     benefit: "Rozvineš, naliješ, sroluješ a hodíš do batohu.",
     traits: { cozy: 2, creative: 1 },
-    url: shop("čajová utěrka chabu len bambus"),
+    url: "https://www.rawsoul.cz/en/chabu",
+    image: "images/chabu-cloth.jpg",
   },
   {
     id: "ippon-grip",
@@ -615,7 +653,8 @@ const GIFTS = [
     note: "Adaptéry z pravé judistické rýžové bavlny s karabinou. Na hrazdu u Vltavy i na kladku v posilovně.",
     benefit: "Shyby a přítahy přímo za rukáv kimona.",
     traits: { playful: 3, selfcare: 2 },
-    url: shop("Ippon Gear Grip 2.0"),
+    url: "https://www.ippon-shop.com/IPPONGEAR-The-Grip-2-Training-Tool/JITA18",
+    image: "images/ippon-grip.jpg",
   },
   {
     id: "dax-moskito",
@@ -628,7 +667,8 @@ const GIFTS = [
     note: "Silné gumolano zakončené rukávy z těžkého kimona 930 g/m².",
     benefit: "Nástupy a vytrvalost předloktí kdekoli na pokoji.",
     traits: { playful: 3, selfcare: 2 },
-    url: shop("DAX Moskito Grip Trainer"),
+    url: "https://www.dax-sports.com/en/judo-grip-trainer-moskito-uchi-komi-triangle",
+    image: "images/dax-moskito.jpg",
   },
   {
     id: "finger-tape",
@@ -641,7 +681,8 @@ const GIFTS = [
     note: "Rigidní tejpy 1,25 a 2,5 cm — Mueller nebo Leukotape. Na kumi-kata.",
     benefit: "Zásoba, která se pod stromeček vždycky hodí.",
     traits: { selfcare: 3, playful: 1 },
-    url: shop("Leukotape Mueller tejpy na prsty 1.25 2.5 cm"),
+    url: "https://www.fighter-shop.cz/tejpovaci-pasky/20405-manto-jiu-jitsu-paska-na-prsty-25-mm-5907731460088.html",
+    image: "images/finger-tape.jpg",
   },
   {
     id: "knee-guards",
@@ -654,7 +695,8 @@ const GIFTS = [
     note: "Mizuno nebo Asics Gel — čéška a vazy při nízkých nástupech i ne-waza.",
     benefit: "Padání bez strachu o kolena.",
     traits: { selfcare: 3, playful: 1 },
-    url: shop("Mizuno Asics chrániče kolen judo zápas"),
+    url: "https://www.fighter-shop.cz/kolen/21373-494481-dax-chranice-kolen-elastic-cerne.html",
+    image: "images/knee-guards.jpg",
   },
   {
     id: "go-magnetic",
@@ -667,7 +709,8 @@ const GIFTS = [
     note: "Magnetická sada 19×19 nebo 13×13 do batohu a vlaku.",
     benefit: "Partie kdekoliv, bez rizika, že se kameny rozsypou.",
     traits: { playful: 3, creative: 2 },
-    url: shop("cestovní magnetická sada Go 19x19 13x13"),
+    url: "https://www.go-spiele.de/de/magnetset-19x19.html",
+    image: "images/go-magnetic.jpg",
   },
   {
     id: "go-yunzi",
@@ -680,7 +723,8 @@ const GIFTS = [
     note: "Dřevěná deska a kameny Yunzi se správnou váhou a matným povrchem.",
     benefit: "Když už Go hraješ, něco, co vydrží generace.",
     traits: { playful: 2, creative: 2, cozy: 1 },
-    url: shop("goban deska kameny Yunzi"),
+    url: "https://www.go-spiele.de/de/box-set-yunzi.html",
+    image: "images/go-yunzi.jpg",
   },
 ];
 

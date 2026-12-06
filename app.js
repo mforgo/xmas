@@ -82,6 +82,12 @@
     return "♥".repeat(priority) + "♡".repeat(5 - priority);
   }
 
+  // Fotku řešíme jako vrstvu nad emoji — když se nenačte, zůstane emoji.
+  function photoHtml(gift, className) {
+    if (!gift.image) return "";
+    return `<img class="${className}" src="${esc(gift.image)}" alt="Fotka: ${esc(gift.name)}" loading="lazy" decoding="async" onerror="this.remove()" />`;
+  }
+
   function renderWishlist() {
     const sorted = GIFTS.map((gift, index) => ({ ...gift, order: index })).sort(
       (a, b) => b.priority - a.priority || a.order - b.order
@@ -115,14 +121,17 @@
           return `
             <article class="gift-card ${activeCategory === "All" && index === 0 ? "is-top" : ""}" style="animation-delay:${Math.min(index * 45, 400)}ms">
               ${badge}
-              <div class="gift-emoji" aria-hidden="true">${esc(gift.emoji)}</div>
+              <div class="gift-photo">
+                <span class="gift-photo-fallback" aria-hidden="true">${esc(gift.emoji)}</span>
+                ${photoHtml(gift, "gift-photo-img")}
+              </div>
               <p class="gift-category">${esc(gift.category)}</p>
               <h3 class="gift-name">${esc(gift.name)}</h3>
               <p class="gift-note">${esc(gift.note)}</p>
               <div class="gift-benefit"><span aria-hidden="true">💡</span><span>${esc(gift.benefit)}</span></div>
               <div class="gift-card-foot">
                 <span class="gift-price">${esc(gift.price)}</span>
-                <a class="gift-link" href="${esc(gift.url)}" target="_blank" rel="noopener noreferrer" aria-label="Najít ${esc(gift.name)} (otevírá se v novém panelu)">Najít →</a>
+                <a class="gift-link" href="${esc(gift.url)}" target="_blank" rel="noopener noreferrer" aria-label="Koupit ${esc(gift.name)} (otevírá se v novém panelu)">Koupit →</a>
               </div>
               <div class="hearts" aria-label="${gift.priority} z 5 srdíček">${heartRow(gift.priority)}</div>
             </article>`;
@@ -326,7 +335,8 @@
     $("top-match").innerHTML = `
       <div class="match-ring" style="--pct:${winner.pct}" role="img" aria-label="${winner.pct} procent shoda">
         <div class="match-ring-inner">
-          <span aria-hidden="true">${esc(winner.emoji)}</span>
+          <span class="match-fallback" aria-hidden="true">${esc(winner.emoji)}</span>
+          ${photoHtml(winner, "match-photo")}
           <span class="match-score">${winner.pct}%</span>
         </div>
       </div>
@@ -335,7 +345,7 @@
         <h3 class="match-name">${esc(winner.name)}</h3>
         <p class="match-why">${esc(reason)}</p>
         <div class="match-benefit"><span aria-hidden="true">✨</span>${esc(winner.benefit)}</div>
-        <a class="btn btn-primary" href="${esc(winner.url)}" target="_blank" rel="noopener noreferrer">Najít dárek →</a>
+        <a class="btn btn-primary" href="${esc(winner.url)}" target="_blank" rel="noopener noreferrer">Koupit dárek →</a>
       </div>`;
 
     $("shortlist").innerHTML = results
@@ -349,7 +359,10 @@
         return `
           <li class="shortlist-item">
             <span class="short-rank">${index + 2}</span>
-            <span class="short-emoji" aria-hidden="true">${esc(gift.emoji)}</span>
+            <span class="short-thumb">
+              <span aria-hidden="true">${esc(gift.emoji)}</span>
+              ${photoHtml(gift, "short-photo")}
+            </span>
             <div class="short-body">
               <div class="short-top">
                 <span class="short-name">${esc(gift.name)}</span>
@@ -358,7 +371,7 @@
               <div class="match-bar" role="img" aria-label="${gift.pct} procent shoda"><span style="width:${gift.pct}%"></span></div>
             </div>
             <span class="short-pct">${gift.pct}%</span>
-            <a class="short-link" href="${esc(gift.url)}" target="_blank" rel="noopener noreferrer" aria-label="Najít ${esc(gift.name)} (otevírá se v novém panelu)">↗</a>
+            <a class="short-link" href="${esc(gift.url)}" target="_blank" rel="noopener noreferrer" aria-label="Koupit ${esc(gift.name)} (otevírá se v novém panelu)">↗</a>
           </li>`;
       })
       .join("");
