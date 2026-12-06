@@ -657,6 +657,24 @@ a {
   border-radius: 12px;
   background: #f3f8f2;
   color: #39614a;
+  margin-bottom: 8px;
+}
+
+.gift-benefit strong,
+.gift-why strong {
+  font-weight: 800;
+}
+
+.gift-why {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff2f4;
+  color: #7a2a36;
   margin-bottom: 16px;
 }
 
@@ -1108,7 +1126,21 @@ a {
   border: 1px solid rgba(245, 196, 81, 0.24);
   font-size: 0.86rem;
   font-weight: 700;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
+}
+
+.match-personal {
+  margin: 0 0 22px;
+  padding-left: 14px;
+  border-left: 3px solid var(--gold);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 249, 236, 0.86);
+  max-width: 58ch;
+}
+
+.match-personal strong {
+  color: var(--gold);
 }
 
 .top-match .btn-primary {
@@ -1425,6 +1457,11 @@ a {
 
   .match-benefit {
     text-align: left;
+  }
+
+  .match-personal {
+    text-align: left;
+    width: 100%;
   }
 
   .shortlist-item {

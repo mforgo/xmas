@@ -128,7 +128,8 @@
               <p class="gift-category">${esc(gift.category)}</p>
               <h3 class="gift-name">${esc(gift.name)}</h3>
               <p class="gift-note">${esc(gift.note)}</p>
-              <div class="gift-benefit"><span aria-hidden="true">💡</span><span>${esc(gift.benefit)}</span></div>
+              <div class="gift-benefit"><span aria-hidden="true">💡</span><span><strong>K čemu mi to bude:</strong> ${esc(gift.benefit)}</span></div>
+              <div class="gift-why"><span aria-hidden="true">❤️</span><span><strong>Proč to chci:</strong> ${esc(gift.why)}</span></div>
               <div class="gift-card-foot">
                 <span class="gift-price">${esc(gift.price)}</span>
                 <a class="gift-link" href="${esc(gift.url)}" target="_blank" rel="noopener noreferrer" aria-label="Koupit ${esc(gift.name)} (otevírá se v novém panelu)">Koupit →</a>
@@ -444,6 +445,7 @@
         <h3 class="match-name">${esc(winner.name)}</h3>
         <p class="match-why">${esc(reason)}</p>
         <div class="match-benefit"><span aria-hidden="true">✨</span>${esc(winner.benefit)}</div>
+        <p class="match-personal"><strong>Proč to chci:</strong> „${esc(winner.why)}“</p>
         <a class="btn btn-primary" href="${esc(winner.url)}" target="_blank" rel="noopener noreferrer">Koupit dárek →</a>
       </div>`;
 

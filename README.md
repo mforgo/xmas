@@ -32,7 +32,8 @@ Většinu věcí najdeš v souboru **`data.js`**:
   - `traits` jsou skóre `0–3` pro: `cozy`, `tech`, `creative`, `playful`, `selfcare`, `foodie`. Čím vyšší číslo, tím víc dárek sedí dané náladě.
   - `url` je přímý odkaz na konkrétní produkt nebo oficiální stránku služby. Tlačítko „Koupit →" otevře právě ten odkaz.
   - `image` je cesta k místní fotce produktu, např. `"images/sony-xm6.jpg"`. Fotky jsou v repozitáři, takže se nerozbijí, když je e-shop změní. Když se obrázek nenačte, zůstane emoji.
-  - `benefit` je věta „co ti to přinese" — zobrazuje se na kartě i ve výsledku.
+  - `benefit` je věta „k čemu mi to bude" — praktické využití.
+  - `why` je osobní „proč to chci" — zobrazuje se na kartě i ve výsledku kvízu.
 - `QUIZ` — otázky a odpovědi. Každá odpověď může přidat `traits` (např. `{ playful: 3 }`), `categories` (téma dárku) nebo nastavit `budget` (`low`, `mid`, `high`, `any`). Otázka „Jaký jsi dárce?" nastavuje `giver`. Poslední otázka musí zůstat rozpočtová. Odpověď s `absurd: true` se zobrazí jako zvýrazněná vtipná volba.
 - `CATEGORY_META` — české názvy, emoji a popisky témat, které se ukážou ve výsledku.
 - `GIVERS` — pět dárkových typů s popiskem a ilustrací v `images/givers/`.
