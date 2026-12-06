@@ -20,7 +20,7 @@
   const answers = [];
   let currentQuestion = 0;
   let activeCategory = "All";
-  let results = [];
+  let results = null;
 
   /* ---------- Sníh ---------- */
 
@@ -197,7 +197,7 @@
     $("retake-btn").addEventListener("click", () => {
       answers.length = 0;
       currentQuestion = 0;
-      results = [];
+      results = null;
       $("results").hidden = true;
       $("results-empty").hidden = false;
       $("share-btn").hidden = true;
@@ -252,27 +252,61 @@
     return `${items.slice(0, -1).join(", ")} a ${items[items.length - 1]}`;
   }
 
-  function scoreGifts() {
-    const totals = Object.fromEntries(Object.keys(TRAITS).map((trait) => [trait, 0]));
+  function scoreQuiz() {
+    const traitTotals = Object.fromEntries(
+      Object.keys(TRAITS).map((trait) => [trait, 0])
+    );
+    const categoryTotals = Object.fromEntries(
+      Object.keys(CATEGORY_META).map((category) => [category, 0])
+    );
+    const giverTotals = Object.fromEntries(
+      Object.keys(GIVERS).map((giver) => [giver, 0])
+    );
 
     QUIZ.forEach((question, index) => {
       const choice = question.options[answers[index]];
-      if (!choice || !choice.traits) return;
-      Object.entries(choice.traits).forEach(([trait, value]) => {
-        totals[trait] += value;
-      });
+      if (!choice) return;
+
+      if (choice.traits) {
+        Object.entries(choice.traits).forEach(([trait, value]) => {
+          traitTotals[trait] += value;
+        });
+      }
+
+      if (choice.categories) {
+        Object.entries(choice.categories).forEach(([category, value]) => {
+          categoryTotals[category] += value;
+        });
+      }
+
+      if (choice.giver) {
+        giverTotals[choice.giver] += 1;
+      }
     });
 
-    const strongest = Math.max(1, ...Object.values(totals));
-    const budgetQuestion = QUIZ[QUIZ.length - 1];
-    const budget = budgetQuestion.options[answers[QUIZ.length - 1]]?.budget || "any";
-    const budgetIndex = { low: 0, mid: 1, high: 2 };
+    const giver =
+      Object.entries(giverTotals).sort((a, b) => b[1] - a[1])[0]?.[0] ||
+      "snowman";
 
-    const scored = GIFTS.map((gift) => {
+    const categoryRanking = Object.entries(categoryTotals)
+      .filter(([, value]) => value > 0)
+      .sort((a, b) => b[1] - a[1]);
+    const topCategory = categoryRanking[0]?.[0] || null;
+    const topCategories = new Set(
+      categoryRanking.slice(0, 2).map(([category]) => category)
+    );
+
+    const budgetQuestion = QUIZ[QUIZ.length - 1];
+    const budget =
+      budgetQuestion.options[answers[QUIZ.length - 1]]?.budget || "any";
+    const budgetIndex = { low: 0, mid: 1, high: 2 };
+    const strongest = Math.max(1, ...Object.values(traitTotals));
+
+    const ranked = GIFTS.map((gift) => {
       let traitScore = 0;
       const contributions = Object.entries(gift.traits)
         .map(([trait, value]) => {
-          const contribution = value * (totals[trait] / strongest);
+          const contribution = value * (traitTotals[trait] / strongest);
           traitScore += contribution;
           return { trait, contribution };
         })
@@ -280,17 +314,28 @@
         .sort((a, b) => b.contribution - a.contribution);
 
       // Průměr, ne součet: přesný zásah poráží dárek s pěti slabými shodami.
-      const traitTotal = Object.values(gift.traits).reduce((sum, value) => sum + value, 0);
+      const traitTotal = Object.values(gift.traits).reduce(
+        (sum, value) => sum + value,
+        0
+      );
       const fit = traitTotal > 0 ? traitScore / traitTotal : 0;
       const priorityNudge = (gift.priority - 3) * 0.04;
+
+      const categoryNudge = !topCategory
+        ? 0
+        : gift.category === topCategory
+          ? 0.4
+          : topCategories.has(gift.category)
+            ? 0.12
+            : 0;
 
       let budgetNudge = 0;
       if (budget !== "any") {
         const distance = Math.abs(budgetIndex[gift.band] - budgetIndex[budget]);
-        budgetNudge = distance === 0 ? 0.06 : distance === 1 ? 0 : -0.08;
+        budgetNudge = distance === 0 ? 0.12 : distance === 1 ? 0 : -0.16;
       }
 
-      const score = fit + priorityNudge + budgetNudge;
+      const score = fit + priorityNudge + categoryNudge + budgetNudge;
       const pct = Math.max(5, Math.min(99, Math.round(score * 100)));
 
       return {
@@ -302,11 +347,38 @@
       };
     }).sort((a, b) => b.score - a.score);
 
-    return scored;
+    // Téma je hlavní, rozpočet druhý. Až pak rozhoduje osobní shoda.
+    const inTheme = ranked.filter(
+      (gift) => !topCategory || gift.category === topCategory
+    );
+    const inThemeAndBudget = inTheme.filter(
+      (gift) => budget === "any" || gift.band === budget
+    );
+    const winner = inThemeAndBudget[0] || inTheme[0] || ranked[0];
+
+    const sameTheme = ranked.filter(
+      (gift) => gift.id !== winner.id && (!topCategory || gift.category === topCategory)
+    );
+    const rest = ranked.filter(
+      (gift) => gift.id !== winner.id && (!topCategory || gift.category !== topCategory)
+    );
+    const shortlist = [...sameTheme, ...rest].slice(0, 5);
+
+    return {
+      winner,
+      shortlist,
+      ranked,
+      giver,
+      giverMeta: GIVERS[giver] || GIVERS.snowman,
+      category: topCategory,
+      categoryMeta: topCategory ? CATEGORY_META[topCategory] : null,
+      budget,
+      exactBudget: budget === "any" || winner.band === budget,
+    };
   }
 
   function finishQuiz() {
-    results = scoreGifts();
+    results = scoreQuiz();
     renderResults();
     $("results-empty").hidden = true;
     $("results").hidden = false;
@@ -324,13 +396,39 @@
   /* ---------- Výsledky ---------- */
 
   function renderResults() {
-    const winner = results[0];
+    const { winner, shortlist, giverMeta, categoryMeta, budget, exactBudget } =
+      results;
+
     const reason =
       winner.reasons.length === 2
         ? `Líbí se ti ${formatList(winner.reasons)} a přesně tohle umí tenhle dárek nejlíp.`
         : winner.reasons.length === 1
           ? `Líbí se ti ${winner.reasons[0]} a tenhle dárek to splní úplně přesně.`
           : "Univerzální hit z tvého seznamu, který se hodí vždycky.";
+
+    const themeLine = categoryMeta
+      ? `Téma, které ti sedí nejvíc, je ${categoryMeta.label.toLowerCase()}. ${categoryMeta.blurb}`
+      : "Tentokrát bez jasného tématu — vybíráme podle osobní shody a rozpočtu.";
+    const budgetLine = `Rozpočet ${BUDGET_LABELS[budget]}.`;
+    const budgetHint = exactBudget
+      ? ""
+      : " V téhle ceně nic není, tak je to nejbližší rozumná volba.";
+
+    $("giver-card").innerHTML = `
+      <div class="giver-portrait">
+        <span class="giver-fallback" aria-hidden="true">${esc(giverMeta.emoji)}</span>
+        <img class="giver-img" src="${esc(giverMeta.image)}" alt="Ilustrace: ${esc(giverMeta.name)}" loading="lazy" decoding="async" onerror="this.remove()" />
+      </div>
+      <div class="giver-copy">
+        <p class="match-label">🎁 Tvůj dárkový typ</p>
+        <h3 class="giver-name">${esc(giverMeta.name)}</h3>
+        <p class="giver-tagline">${esc(giverMeta.tagline)}</p>
+        <p class="giver-blurb">${esc(giverMeta.blurb)}</p>
+        <div class="giver-chips">
+          ${categoryMeta ? `<span class="giver-chip"><span aria-hidden="true">${esc(categoryMeta.emoji)}</span> ${esc(categoryMeta.label)}</span>` : ""}
+          <span class="giver-chip"><span aria-hidden="true">💰</span> ${esc(BUDGET_LABELS[budget])}</span>
+        </div>
+      </div>`;
 
     $("top-match").innerHTML = `
       <div class="match-ring" style="--pct:${winner.pct}" role="img" aria-label="${winner.pct} procent shoda">
@@ -341,15 +439,14 @@
         </div>
       </div>
       <div class="match-copy">
-        <p class="match-label">🎄 Tvé číslo jedna</p>
+        <p class="match-label">🎄 Tvé číslo jedna${categoryMeta ? ` · ${esc(categoryMeta.label)}` : ""}</p>
         <h3 class="match-name">${esc(winner.name)}</h3>
         <p class="match-why">${esc(reason)}</p>
         <div class="match-benefit"><span aria-hidden="true">✨</span>${esc(winner.benefit)}</div>
         <a class="btn btn-primary" href="${esc(winner.url)}" target="_blank" rel="noopener noreferrer">Koupit dárek →</a>
       </div>`;
 
-    $("shortlist").innerHTML = results
-      .slice(1, 6)
+    $("shortlist").innerHTML = shortlist
       .map((gift, index) => {
         const why =
           gift.reasons.length > 0
@@ -376,7 +473,7 @@
       })
       .join("");
 
-    $("results-sub").textContent = `Na základě tvých odpovědí a rozpočtu ${BUDGET_LABELS[winner.budget]}. Seřazeno podle toho, co ti nejvíc pomůže. 🎁`;
+    $("results-sub").textContent = `${themeLine} ${budgetLine}${budgetHint}`;
   }
 
   function celebrate() {
@@ -414,9 +511,9 @@
   }
 
   async function shareResult() {
-    if (!results.length) return;
-    const winner = results[0];
-    const text = `Můj vánoční kvíz říká, že potřebuju ${winner.name} (${winner.pct}% shoda)! 🎄✨`;
+    if (!results || !results.winner) return;
+    const winner = results.winner;
+    const text = `Můj vánoční kvíz říká, že jsem ${results.giverMeta.name} a nejvíc potřebuju ${winner.name} (${winner.pct}% shoda)! 🎄✨`;
 
     if (navigator.share) {
       try {

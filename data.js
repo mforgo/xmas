@@ -7,6 +7,8 @@
      Values are 0-3. Higher = stronger match.
    - `url` is a direct link to the product or official page.
    - `image` is a local product photo in the `images/` folder.
+   - `CATEGORY_META` popisuje témata dárků pro výsledky kvízu.
+   - `GIVERS` jsou vtipné vánoční typy dárce, které kvíz vyhodí.
    - `band` is the price band used by the quiz budget question:
      "low" (under ~500 Kč), "mid" (~500-1500 Kč), "high" (1500 Kč+).
 ------------------------------------------------------------------- */
@@ -18,6 +20,84 @@ const TRAITS = {
   playful: "kousek zábavy",
   selfcare: "péče o sebe",
   foodie: "dobré jídlo a pití",
+};
+
+const CATEGORY_META = {
+  "Mate & Tea": {
+    emoji: "🍵",
+    label: "Čaj a maté",
+    blurb: "Rituál, který ho dostane do pohody.",
+  },
+  Judo: {
+    emoji: "🥋",
+    label: "Judo",
+    blurb: "Něco na tatami i mimo něj.",
+  },
+  Tech: {
+    emoji: "🛠️",
+    label: "Technika",
+    blurb: "Věci, co se dají rozšroubovat nebo naprogramovat.",
+  },
+  "Health & Fitness": {
+    emoji: "💪",
+    label: "Zdraví a tělo",
+    blurb: "Doplňky a péče, co se fakt použijí.",
+  },
+  Books: {
+    emoji: "📚",
+    label: "Knihy",
+    blurb: "Ticho, papír a myšlenky navíc.",
+  },
+  College: {
+    emoji: "🎓",
+    label: "Škola a data",
+    blurb: "Něco praktického pro studium.",
+  },
+  "Auto & Telemetrie": {
+    emoji: "🚗",
+    label: "Auto a elektronika",
+    blurb: "Projekty do R50 a garáže.",
+  },
+  Hry: {
+    emoji: "🎲",
+    label: "Hry",
+    blurb: "Zábava, u které se dá přemýšlet.",
+  },
+};
+
+const GIVERS = {
+  santa: {
+    name: "Santa s tabulkou",
+    emoji: "🎅",
+    image: "images/givers/santa.svg",
+    blurb:
+      "Máš seznam, rozpočet a plán B. Dárky kupuješ s předstihem a nikdo nepozná, že to řešíš od listopadu.",
+    tagline: "Organizovaný. Spolehlivý. Mírně posedlý tabulkami.",
+  },
+  reindeer: {
+    name: "Sobič na poslední chvíli",
+    emoji: "🦌",
+    image: "images/givers/reindeer.svg",
+    blurb:
+      "Nakupuješ srdcem a čas na doručení řešíš až cestou. Vánoce to nějak vyřeší — jako vždycky.",
+    tagline: "Spontánní. Odvážný. Trochu zapletený do světýlek.",
+  },
+  elf: {
+    name: "Elf s lupou",
+    emoji: "🧝",
+    image: "images/givers/elf.svg",
+    blurb:
+      "Než něco koupíš, přečteš všechny recenze. Rodina si myslí, že jsi pečlivý, ale ty prostě musíš vědět.",
+    tagline: "Zvídavý. Pečlivý. Může za to internet.",
+  },
+  snowman: {
+    name: "Sněhulák s dobrým srdcem",
+    emoji: "⛄",
+    image: "images/givers/snowman.svg",
+    blurb:
+      "Nechceš ohromit, chceš potěšit. A to je přesně ten nejlepší dárek — i když se trochu roztečeš.",
+    tagline: "Milý. Upřímný. Trochu romantik.",
+  },
 };
 
 const GIFTS = [
@@ -730,47 +810,127 @@ const GIFTS = [
 
 const QUIZ = [
   {
-    id: "bula",
-    question: "Zlatá bula sicilská?",
-    hint: "Vážná otázka. Odpověz poklidně, jako by to dávalo smysl.",
+    id: "giver",
+    question: "Jaký jsi dárce?",
+    hint: "Tohle je o tobě, ne o dárku. Neboj, nikdo to nebude číst nahlas.",
     options: [
-      { label: "26. září 1212", emoji: "📜", traits: { playful: 3 } },
-      { label: "Jak je to relevantní k dárku?", emoji: "🧐", traits: { tech: 3 } },
-      { label: "Co je to?", emoji: "🙋", traits: { creative: 3 } },
-      { label: "Zítra.", emoji: "😴", traits: { cozy: 3 } },
+      {
+        label: "Mám seznam, rozpočet a plán B",
+        emoji: "🗂️",
+        giver: "santa",
+        traits: { selfcare: 1, creative: 1 },
+      },
+      {
+        label: "Kupuju na poslední chvíli, ale s láskou",
+        emoji: "🛷️",
+        giver: "reindeer",
+        traits: { playful: 2, cozy: 1 },
+      },
+      {
+        label: "Nejdřív si přečtu všechny recenze",
+        emoji: "🔎",
+        giver: "elf",
+        traits: { tech: 2, creative: 1 },
+      },
+      {
+        label: "Chci hlavně potěšit, ne ohromit",
+        emoji: "🎁",
+        giver: "snowman",
+        traits: { cozy: 2, selfcare: 1 },
+      },
     ],
   },
   {
-    id: "three-am",
-    question: "Je 3:00 ráno. Co zrovna děláš?",
-    hint: "Ne, opravdu nejsi v práci. Rodina už ví, jak to dopadne.",
+    id: "theme",
+    question: "Co by mu udělalo největší radost?",
+    hint: "Vyber to, co mu sedí nejvíc. I když to není tvůj šálek čaje.",
     options: [
-      { label: "Dělám maté a píšu si seznam", emoji: "🌿", traits: { foodie: 3, cozy: 1 } },
-      { label: "Překlápím figurínu přes gauč", emoji: "🧍", traits: { playful: 3, selfcare: 1 } },
-      { label: "Zjišťuju, proč robot nevidí kameru", emoji: "🤖", traits: { tech: 3, creative: 1 } },
-      { label: "Čtu kapitolu, co mi nikdo nedoporučil", emoji: "📖", traits: { creative: 2, cozy: 2 } },
+      {
+        label: "Čajový rituál a klid",
+        emoji: "🍵",
+        categories: { "Mate & Tea": 4 },
+        traits: { foodie: 3, cozy: 2 },
+      },
+      {
+        label: "Něco technického na bastlení",
+        emoji: "🛠️",
+        categories: { Tech: 4, "Auto & Telemetrie": 2, College: 1 },
+        traits: { tech: 3, creative: 2 },
+      },
+      {
+        label: "Pohyb, judo a péče o tělo",
+        emoji: "🥋",
+        categories: { Judo: 4, "Health & Fitness": 2 },
+        traits: { playful: 2, selfcare: 2 },
+      },
+      {
+        label: "Kniha, hra nebo hlavolam",
+        emoji: "📚",
+        categories: { Books: 4, Hry: 2 },
+        traits: { creative: 2, cozy: 2 },
+      },
     ],
   },
   {
-    id: "catchphrase",
-    question: "Vyber větu, kterou říkáš nejčastěji.",
-    hint: "Domov už tě zná nazpaměť.",
+    id: "vibe",
+    question: "Jaký vibe by ho nejvíc potěšil?",
+    hint: "Představ si jeho reakci, když to rozbalí.",
     options: [
-      { label: "Ještě jedno maté.", emoji: "🍵", traits: { foodie: 3 } },
-      { label: "Počkej, já to přepíšu.", emoji: "⌨️", traits: { tech: 2, creative: 2 } },
-      { label: "Hodil jsem to špatně, zkusíme znova.", emoji: "🥋", traits: { playful: 3, selfcare: 1 } },
-      { label: "Kde jsem to zas nechal?", emoji: "🔎", traits: { cozy: 2, selfcare: 1 } },
+      {
+        label: "Ať to použije každý den",
+        emoji: "🧰",
+        categories: { Tech: 1, "Health & Fitness": 1, "Auto & Telemetrie": 1 },
+        traits: { tech: 2, selfcare: 1 },
+      },
+      {
+        label: "Ať je to malý rituál, na který se těší",
+        emoji: "🕯️",
+        categories: { "Mate & Tea": 2, Books: 1 },
+        traits: { cozy: 3, foodie: 1 },
+      },
+      {
+        label: "Ať se u toho něco naučí nebo si pohraje",
+        emoji: "🧩",
+        categories: { Books: 1, Hry: 2, Tech: 1 },
+        traits: { creative: 2, playful: 2 },
+      },
+      {
+        label: "Ať je to trochu bláznivé a překvapivé",
+        emoji: "🎁",
+        categories: { Hry: 2, "Mate & Tea": 1, Tech: 1 },
+        traits: { playful: 3, creative: 1 },
+      },
     ],
   },
   {
-    id: "real-gift",
-    question: "Co by tě jako dárek fakt potěšilo?",
-    hint: "Teď už bez vtipů. Nebo teda... skoro.",
+    id: "avoid",
+    question: "Co by ho naopak moc nepotěšilo?",
+    hint: "Upřímně. Ušetříš tím jedno zdvořilé „jé, díky“.",
     options: [
-      { label: "Ticho v uších", emoji: "🎧", traits: { selfcare: 3, tech: 1 } },
-      { label: "Ticho po tréninku", emoji: "💆", traits: { selfcare: 3, playful: 1 } },
-      { label: "Něco, co se dá rozšroubovat", emoji: "🦾", traits: { tech: 3, creative: 2 } },
-      { label: "Něco, co se dá zalít horkou vodou", emoji: "☕", traits: { foodie: 3, cozy: 1 } },
+      {
+        label: "Další elektronika, kterou musí nastavovat",
+        emoji: "🔌",
+        categories: { Tech: -2, "Auto & Telemetrie": -1 },
+        traits: { cozy: 1 },
+      },
+      {
+        label: "Další kniha do sbírky",
+        emoji: "📚",
+        categories: { Books: -2 },
+        traits: { playful: 1 },
+      },
+      {
+        label: "Další čaj nebo maté",
+        emoji: "🍵",
+        categories: { "Mate & Tea": -2 },
+        traits: { tech: 1 },
+      },
+      {
+        label: "Nic, klidně riskuj",
+        emoji: "🎲",
+        categories: {},
+        traits: { playful: 1 },
+      },
     ],
   },
   {

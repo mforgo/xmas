@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="t">
+  <title id="t">Sněhulák s dárkem</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f4e3c2"/>
+    </radialGradient>
+    <radialGradient id="snow" cx="42%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6eef1"/>
+    </radialGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9253f"/>
+      <stop offset="1" stop-color="#a90f27"/>
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="200" r="196" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="#e8d3ad" stroke-width="2" stroke-dasharray="3 9"/>
+  <g fill="#d8c39a" opacity=".7">
+    <circle cx="60" cy="94" r="4"/><circle cx="338" cy="104" r="3"/><circle cx="330" cy="300" r="5"/><circle cx="68" cy="312" r="3"/>
+  </g>
+  <ellipse cx="200" cy="374" rx="126" ry="16" fill="#d9c29b" opacity=".45"/>
+
+  <!-- ground shadow -->
+  <ellipse cx="200" cy="356" rx="110" ry="18" fill="#cfe0e6" opacity=".7"/>
+
+  <!-- body -->
+  <circle cx="200" cy="302" r="66" fill="url(#snow)"/>
+  <circle cx="200" cy="222" r="48" fill="url(#snow)"/>
+  <circle cx="200" cy="160" r="42" fill="url(#snow)"/>
+  <!-- buttons -->
+  <circle cx="200" cy="208" r="5" fill="#3b4a4f"/><circle cx="200" cy="230" r="5" fill="#3b4a4f"/><circle cx="200" cy="286" r="6" fill="#3b4a4f"/><circle cx="200" cy="312" r="6" fill="#3b4a4f"/>
+  <!-- scarf -->
+  <path d="M160 186c12 10 68 10 80 0l4 16c-14 12-74 12-88 0z" fill="url(#scarf)"/>
+  <path d="M232 196l16 52-14 6-16-50z" fill="url(#scarf)"/>
+  <path d="M236 240l18 2M240 250l18 2" stroke="#f5c451" stroke-width="4" stroke-linecap="round"/>
+  <!-- face -->
+  <circle cx="184" cy="154" r="5" fill="#3b4a4f"/><circle cx="216" cy="154" r="5" fill="#3b4a4f"/>
+  <circle cx="186" cy="152" r="1.6" fill="#fff"/><circle cx="218" cy="152" r="1.6" fill="#fff"/>
+  <path d="M200 162l-12 12h24z" fill="#e8892b"/>
+  <g fill="#3b4a4f">
+    <circle cx="176" cy="176" r="2.6"/><circle cx="186" cy="181" r="2.6"/><circle cx="200" cy="183" r="2.6"/><circle cx="214" cy="181" r="2.6"/><circle cx="224" cy="176" r="2.6"/>
+  </g>
+  <!-- hat -->
+  <path d="M166 124h68l-4 12h-60z" fill="#2b3b40"/>
+  <path d="M172 82h56l10 42h-76z" fill="#2b3b40"/>
+  <path d="M168 112h64" stroke="#c8102e" stroke-width="9"/>
+  <circle cx="200" cy="78" r="7" fill="#f5c451"/>
+  <!-- arms -->
+  <g stroke="#7a4a24" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M134 268c-24-8-38-24-44-40M90 228l-14-14M90 228l18 2"/>
+    <path d="M266 268c24-6 38-20 44-36M310 232l14-14M310 232l-16 6"/>
+  </g>
+  <!-- gift in hands -->
+  <g transform="rotate(-4 200 300)">
+    <rect x="168" y="292" width="64" height="52" rx="7" fill="#c8102e"/>
+    <rect x="194" y="292" width="12" height="52" fill="#f5c451"/>
+    <rect x="168" y="308" width="64" height="12" fill="#f5c451"/>
+    <path d="M200 292c-12-18-30-14-28 0zM200 292c12-18 30-14 28 0z" fill="#f5c451"/>
+    <circle cx="200" cy="292" r="6" fill="#e8b93c"/>
+  </g>
+  <circle cx="160" cy="300" r="12" fill="#f4f8f9"/>
+  <circle cx="240" cy="300" r="12" fill="#f4f8f9"/>
+
+  <!-- heart -->
+  <path d="M296 140c-8-10-24-4-22 10 2 12 14 20 22 26 8-6 20-14 22-26 2-14-14-20-22-10z" fill="#e3354d" opacity=".9"/>
+  <g fill="#fff" opacity=".85">
+    <circle cx="88" cy="150" r="3"/><circle cx="120" cy="108" r="2.5"/><circle cx="308" cy="196" r="2.5"/>
+  </g>
+</svg>

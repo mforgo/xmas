@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="t">
+  <title id="t">Santa s tabulkou a seznamem</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f4e3c2"/>
+    </radialGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9253f"/>
+      <stop offset="1" stop-color="#a90f27"/>
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="200" r="196" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="#e8d3ad" stroke-width="2" stroke-dasharray="3 9"/>
+  <g fill="#d8c39a" opacity=".7">
+    <circle cx="58" cy="90" r="4"/><circle cx="340" cy="120" r="3"/><circle cx="320" cy="300" r="5"/><circle cx="74" cy="312" r="3"/>
+  </g>
+  <ellipse cx="200" cy="370" rx="120" ry="18" fill="#d9c29b" opacity=".45"/>
+
+  <!-- body -->
+  <path d="M116 372c4-70 38-108 84-108s80 38 84 108z" fill="url(#suit)"/>
+  <path d="M168 268h64v26h-64z" fill="#fff4e3"/>
+  <path d="M186 356c0-18 6-32 14-32s14 14 14 32z" fill="#fff4e3" opacity=".9"/>
+  <circle cx="174" cy="330" r="5" fill="#6b4423"/><circle cx="226" cy="330" r="5" fill="#6b4423"/>
+  <path d="M116 350l-18 20 30 4zM284 350l18 20-30 4z" fill="#8d0c20"/>
+
+  <!-- head -->
+  <circle cx="200" cy="196" r="66" fill="#f7c9a3"/>
+  <path d="M134 196c0-42 28-70 66-70s66 28 66 70c0 8-2 14-4 20-6-30-28-44-62-44s-56 14-62 44c-2-6-4-12-4-20z" fill="#f7c9a3"/>
+  <!-- beard -->
+  <path d="M140 206c4 44 26 68 60 68s56-24 60-68c-12 14-30 22-60 22s-48-8-60-22z" fill="#fffdf8"/>
+  <path d="M158 248c8 14 24 22 42 22s34-8 42-22" fill="none" stroke="#e9e1d3" stroke-width="3" stroke-linecap="round"/>
+  <!-- moustache -->
+  <path d="M168 222c10-10 22-10 32 0 10-10 22-10 32 0-2 12-16 18-32 10-16 8-30 2-32-10z" fill="#fffdf8"/>
+  <!-- eyes -->
+  <circle cx="180" cy="192" r="5" fill="#3a2a1c"/><circle cx="220" cy="192" r="5" fill="#3a2a1c"/>
+  <circle cx="182" cy="190" r="1.6" fill="#fff"/><circle cx="222" cy="190" r="1.6" fill="#fff"/>
+  <ellipse cx="166" cy="212" rx="9" ry="6" fill="#f2a98f" opacity=".7"/><ellipse cx="234" cy="212" rx="9" ry="6" fill="#f2a98f" opacity=".7"/>
+
+  <!-- hat -->
+  <path d="M136 158c-4-46 28-78 66-78 34 0 54 20 58 44 2 12-4 22-12 26-4-22-20-34-46-34-28 0-46 14-50 42z" fill="url(#suit)"/>
+  <path d="M128 154c-2 12 8 22 20 20l108-14c12-2 18-12 14-22-4-10-16-14-28-12l-96 12c-10 2-16 8-18 16z" fill="#fff8ec"/>
+  <circle cx="262" cy="112" r="22" fill="#fff8ec"/>
+  <path d="M118 150c-10 4-14 16-8 24 6 8 18 8 26 2" fill="none" stroke="#b5122b" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- clipboard -->
+  <g transform="rotate(-8 300 300)">
+    <rect x="246" y="262" width="104" height="124" rx="10" fill="#b98a52"/>
+    <rect x="254" y="272" width="88" height="106" rx="6" fill="#fffaf0"/>
+    <rect x="276" y="254" width="44" height="20" rx="7" fill="#6b4423"/>
+    <g stroke="#9c8b73" stroke-width="4" stroke-linecap="round">
+      <path d="M268 296h60M268 312h60M268 328h44M268 344h52"/>
+    </g>
+    <g fill="#c8102e"><circle cx="264" cy="296" r="3"/><circle cx="264" cy="312" r="3"/><circle cx="264" cy="328" r="3"/><circle cx="264" cy="344" r="3"/></g>
+  </g>
+  <!-- hand -->
+  <circle cx="250" cy="286" r="15" fill="#f7c9a3"/>
+  <circle cx="318" cy="318" r="14" fill="#f7c9a3"/>
+
+  <!-- pencil behind ear -->
+  <g transform="rotate(18 258 178)">
+    <rect x="252" y="142" width="10" height="62" rx="3" fill="#f5c451"/>
+    <path d="M252 204h10l-5 10z" fill="#e8b98a"/>
+    <rect x="252" y="142" width="10" height="8" fill="#e3354d"/>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="t">
+  <title id="t">Elf s lupou a recenzemi</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f4e3c2"/>
+    </radialGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d7a52"/>
+      <stop offset="1" stop-color="#185238"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#d9f2ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#a9d8ee" stop-opacity=".3"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="196" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="#e8d3ad" stroke-width="2" stroke-dasharray="3 9"/>
+  <g fill="#d8c39a" opacity=".7">
+    <circle cx="66" cy="100" r="4"/><circle cx="336" cy="108" r="3"/><circle cx="326" cy="306" r="5"/><circle cx="70" cy="310" r="3"/>
+  </g>
+  <ellipse cx="200" cy="372" rx="120" ry="17" fill="#d9c29b" opacity=".45"/>
+
+  <!-- body -->
+  <path d="M120 372c6-66 36-104 80-104s74 38 80 104z" fill="url(#green)"/>
+  <path d="M168 268h64l-6 30h-52z" fill="#fff4e3"/>
+  <path d="M196 274h8l6 90h-20z" fill="#c8102e"/>
+  <path d="M180 300h40" stroke="#c8102e" stroke-width="8"/>
+  <circle cx="176" cy="336" r="5" fill="#123d29"/><circle cx="224" cy="336" r="5" fill="#123d29"/>
+
+  <!-- ears -->
+  <path d="M138 196c-20-10-34-2-32 12 2 14 16 20 32 12z" fill="#f7c9a3"/>
+  <path d="M262 196c20-10 34-2 32 12-2 14-16 20-32 12z" fill="#f7c9a3"/>
+
+  <!-- head -->
+  <circle cx="200" cy="196" r="64" fill="#f7c9a3"/>
+  <path d="M140 176c10-34 34-52 60-52s50 18 60 52c-14-12-34-18-60-18s-46 6-60 18z" fill="#e8ad83"/>
+  <!-- hair -->
+  <path d="M138 186c-2-40 24-66 62-66 36 0 62 26 60 66-10-16-18-26-30-30-4 10-14 16-30 16s-26-6-30-16c-12 4-22 14-32 30z" fill="#7a3f1d"/>
+  <!-- hat -->
+  <path d="M140 150c-6-38 20-64 56-64 34 0 58 22 62 54 2 12-4 18-12 18l-96 4c-6 0-10-6-10-12z" fill="url(#green)"/>
+  <path d="M136 146c-2 12 6 20 16 20l104-4c10 0 16-8 12-18-4-10-14-14-26-12l-92 4c-8 0-12 4-14 10z" fill="#fff8ec"/>
+  <path d="M256 88c14-14 30-10 34 2 4 12-6 22-20 20 4 8 0 16-6 18" fill="url(#green)"/>
+  <circle cx="268" cy="130" r="12" fill="#f5c451"/>
+  <!-- eyes -->
+  <circle cx="178" cy="194" r="6" fill="#26301f"/><circle cx="222" cy="194" r="6" fill="#26301f"/>
+  <circle cx="180" cy="192" r="2" fill="#fff"/><circle cx="224" cy="192" r="2" fill="#fff"/>
+  <path d="M164 178c6-6 16-8 24-4M212 174c8-4 18-2 24 4" stroke="#6b3a1c" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M186 220c8 8 20 8 28 0" stroke="#b5654a" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="162" cy="214" rx="9" ry="6" fill="#e07070" opacity=".45"/><ellipse cx="238" cy="214" rx="9" ry="6" fill="#e07070" opacity=".45"/>
+
+  <!-- magnifying glass -->
+  <g transform="rotate(16 292 268)">
+    <circle cx="292" cy="250" r="56" fill="url(#glass)" stroke="#b98a52" stroke-width="12"/>
+    <circle cx="292" cy="250" r="56" fill="none" stroke="#8d6234" stroke-width="3"/>
+    <path d="M270 226c8-12 22-18 36-16" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+    <rect x="284" y="300" width="16" height="66" rx="8" fill="#8a542c"/>
+    <rect x="286" y="306" width="4" height="44" rx="2" fill="#b87a48"/>
+    <!-- floating stars seen through lens -->
+    <g fill="#f5c451">
+      <path d="M288 232l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+      <path d="M272 262l2 5 5 1-4 4 1 5-4-2-4 2 1-5-4-4 5-1z"/>
+      <path d="M306 268l2 5 5 1-4 4 1 5-4-2-4 2 1-5-4-4 5-1z"/>
+    </g>
+  </g>
+  <!-- hand -->
+  <circle cx="252" cy="296" r="14" fill="#f7c9a3"/>
+  <circle cx="236" cy="258" r="13" fill="#f7c9a3"/>
+
+  <!-- notes -->
+  <g fill="#fffaf0" stroke="#e3cfab" stroke-width="2">
+    <rect x="52" y="242" width="62" height="78" rx="8" transform="rotate(-10 83 281)"/>
+  </g>
+  <g stroke="#a99a82" stroke-width="3" stroke-linecap="round" transform="rotate(-10 83 281)">
+    <path d="M62 258h40M62 272h40M62 286h28M62 300h34"/>
+  </g>
+  <g fill="#f5c451" transform="rotate(-10 83 281)">
+    <path d="M70 312l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+  </g>
+</svg>

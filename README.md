@@ -7,8 +7,8 @@ Veselý vánoční seznam přání, který funguje v mobilu i na počítači. Ob
 ## Co tu je
 
 - **Seznam přání** — nejžádanější věci nahoře, srdíčka, filtry podle kategorií, fotka a odkaz „Koupit →" u každého dárku.
-- **Kvíz pro rodinu** — pár vtipných otázek (včetně rozpočtu) s confetti po výsledku.
-- **Chytré vyhodnocení** — každý dárek dostane skóre podle tvých odpovědí, oblíbenosti a rozpočtu. Výsledek ukáže číslo jedna plus užší žebříček s vysvětlením.
+- **Kvíz pro rodinu** — nejdřív zjistí, jaký jsi dárkový typ (Santa, sob, elf nebo sněhulák), a pak vybere hlavní téma a rozpočet. Po výsledku přiletí confetti.
+- **Chytré vyhodnocení** — téma a cena mají přednost, pak rozhoduje osobní shoda. Výsledek ukáže číslo jedna, vysvětlení a užší žebříček. Každý dárkový typ má svou vtipnou vánoční ilustraci.
 - **Vánoční atmosféra** — sníh, odpočet do Vánoc, zlatá/červená/zelená, tlačítko na sdílení.
 - **Responsivní a přístupné** — mobilní layout, ovládání z klávesnice a respektování `prefers-reduced-motion`.
 
@@ -33,7 +33,9 @@ Většinu věcí najdeš v souboru **`data.js`**:
   - `url` je přímý odkaz na konkrétní produkt nebo oficiální stránku služby. Tlačítko „Koupit →" otevře právě ten odkaz.
   - `image` je cesta k místní fotce produktu, např. `"images/sony-xm6.jpg"`. Fotky jsou v repozitáři, takže se nerozbijí, když je e-shop změní. Když se obrázek nenačte, zůstane emoji.
   - `benefit` je věta „co ti to přinese" — zobrazuje se na kartě i ve výsledku.
-- `QUIZ` — otázky a odpovědi. Každá odpověď může přidat `traits` (např. `{ playful: 3 }`) nebo nastavit `budget` (`low`, `mid`, `high`, `any`). Poslední otázka musí zůstat rozpočtová.
+- `QUIZ` — otázky a odpovědi. Každá odpověď může přidat `traits` (např. `{ playful: 3 }`), `categories` (téma dárku) nebo nastavit `budget` (`low`, `mid`, `high`, `any`). Otázka „Jaký jsi dárce?" nastavuje `giver`. Poslední otázka musí zůstat rozpočtová.
+- `CATEGORY_META` — české názvy, emoji a popisky témat, které se ukážou ve výsledku.
+- `GIVERS` — čtyři dárkové typy s popiskem a ilustrací v `images/givers/`.
 - `TRAITS` / `BUDGET_LABELS` — české popisky použité ve výsledcích.
 
 Když změníš `category` u dárku, filtr se aktualizuje sám. Barvy a fonty jsou nahoře v `styles.css` v `:root`.
