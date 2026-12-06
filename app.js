@@ -234,9 +234,10 @@
     $("answers").innerHTML = question.options
       .map(
         (option, index) => `
-          <button class="answer ${answers[currentQuestion] === index ? "selected" : ""}" type="button" data-choice="${index}">
+          <button class="answer ${answers[currentQuestion] === index ? "selected" : ""}${option.absurd ? " is-absurd" : ""}" type="button" data-choice="${index}">
             <span class="answer-emoji" aria-hidden="true">${esc(option.emoji)}</span>
-            <span>${esc(option.label)}</span>
+            <span class="answer-label">${esc(option.label)}</span>
+            ${option.absurd ? '<span class="answer-tag">absurdní</span>' : ""}
           </button>`
       )
       .join("");

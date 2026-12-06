@@ -9,6 +9,7 @@
    - `image` is a local product photo in the `images/` folder.
    - `CATEGORY_META` popisuje témata dárků pro výsledky kvízu.
    - `GIVERS` jsou vtipné vánoční typy dárce, které kvíz vyhodí.
+   - `absurd: true` zvýrazní vtipnou odpověď (třeba jadernou elektrárnu).
    - `band` is the price band used by the quiz budget question:
      "low" (under ~500 Kč), "mid" (~500-1500 Kč), "high" (1500 Kč+).
 ------------------------------------------------------------------- */
@@ -97,6 +98,14 @@ const GIVERS = {
     blurb:
       "Nechceš ohromit, chceš potěšit. A to je přesně ten nejlepší dárek — i když se trochu roztečeš.",
     tagline: "Milý. Upřímný. Trochu romantik.",
+  },
+  reactor: {
+    name: "Jaderný Ježíšek",
+    emoji: "☢️",
+    image: "images/givers/reactor.svg",
+    blurb:
+      "Tvoje láska má výkon 1 000 MW a rezervu na tři generace. Dárky nevybíráš, ty je projektuješ — a pod stromečkem to pak svítí až do února.",
+    tagline: "Přepálený. Zářící. Přísně regulovaný.",
   },
 };
 
@@ -838,6 +847,13 @@ const QUIZ = [
         giver: "snowman",
         traits: { cozy: 2, selfcare: 1 },
       },
+      {
+        label: "Přijedu na sněžném pluhu s jaderným pohonem",
+        emoji: "☢️",
+        giver: "reactor",
+        traits: { tech: 2, playful: 2 },
+        absurd: true,
+      },
     ],
   },
   {
@@ -868,6 +884,13 @@ const QUIZ = [
         emoji: "📚",
         categories: { Books: 4, Hry: 2 },
         traits: { creative: 2, cozy: 2 },
+      },
+      {
+        label: "Jadernou elektrárnu, ideálně pod stromeček",
+        emoji: "🏭",
+        categories: { Tech: 3, "Auto & Telemetrie": 2 },
+        traits: { tech: 3, creative: 1 },
+        absurd: true,
       },
     ],
   },
@@ -900,6 +923,13 @@ const QUIZ = [
         categories: { Hry: 2, "Mate & Tea": 1, Tech: 1 },
         traits: { playful: 3, creative: 1 },
       },
+      {
+        label: "Ať to má vlastní rozvodnou síť a bliká do rytmu",
+        emoji: "⚡",
+        categories: { Tech: 2, Hry: 1 },
+        traits: { tech: 2, playful: 2 },
+        absurd: true,
+      },
     ],
   },
   {
@@ -931,6 +961,13 @@ const QUIZ = [
         categories: {},
         traits: { playful: 1 },
       },
+      {
+        label: "Jadernou elektrárnu už mám, tak mě nic nepřekvapí",
+        emoji: "☢️",
+        categories: {},
+        traits: { playful: 2, tech: 1 },
+        absurd: true,
+      },
     ],
   },
   {
@@ -957,6 +994,12 @@ const QUIZ = [
         label: "Nevím, rozpočet je státní tajemství",
         emoji: "🕵️",
         budget: "any",
+      },
+      {
+        label: "Rozpočet ve stovkách milionů, stavíme reaktor",
+        emoji: "🏗️",
+        budget: "high",
+        absurd: true,
       },
     ],
   },

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="t">
+  <title id="t">Jaderný Ježíšek — chladicí věž se santovou čepicí a dárkem</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f4e3c2"/>
+    </radialGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8eef0"/>
+      <stop offset=".45" stop-color="#f8fbfb"/>
+      <stop offset="1" stop-color="#d6e0e3"/>
+    </linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9253f"/>
+      <stop offset="1" stop-color="#a90f27"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c8ff7a" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#5fd13a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="196" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="#e8d3ad" stroke-width="2" stroke-dasharray="3 9"/>
+  <g fill="#d8c39a" opacity=".7">
+    <circle cx="62" cy="100" r="4"/><circle cx="336" cy="106" r="3"/><circle cx="330" cy="304" r="5"/><circle cx="70" cy="312" r="3"/>
+  </g>
+  <ellipse cx="200" cy="372" rx="132" ry="18" fill="#d9c29b" opacity=".45"/>
+  <ellipse cx="200" cy="352" rx="120" ry="20" fill="#cfe0e6" opacity=".7"/>
+
+  <!-- steam -->
+  <g fill="#ffffff" opacity=".92">
+    <circle cx="154" cy="92" r="22"/><circle cx="184" cy="76" r="26"/><circle cx="220" cy="70" r="28"/>
+    <circle cx="252" cy="88" r="22"/><circle cx="200" cy="112" r="20"/>
+  </g>
+  <g fill="#eef5f7" opacity=".9">
+    <circle cx="168" cy="104" r="14"/><circle cx="236" cy="102" r="14"/>
+  </g>
+
+  <!-- cooling tower -->
+  <path d="M146 350 L170 186 Q174 164 196 164 H204 Q226 164 230 186 L254 350 Z" fill="url(#tower)" stroke="#c7d3d6" stroke-width="3"/>
+  <ellipse cx="200" cy="166" rx="34" ry="12" fill="#f8fbfb" stroke="#c7d3d6" stroke-width="3"/>
+  <ellipse cx="200" cy="166" rx="26" ry="8" fill="#dfe8ea"/>
+  <path d="M154 292h92M158 320h84" stroke="#dfe8ea" stroke-width="5"/>
+
+  <!-- radiation symbol -->
+  <g transform="translate(200 252)">
+    <circle r="30" fill="#f5c451" stroke="#d8a52a" stroke-width="3"/>
+    <g fill="#2b3b40">
+      <path d="M0 0L-11 -19A22 22 0 0 1 11 -19Z"/>
+      <path d="M0 0L22 -2A22 22 0 0 1 -10 19Z"/>
+      <path d="M0 0L-11 21A22 22 0 0 1 -11 -19Z"/>
+    </g>
+    <circle r="6" fill="#f5c451"/>
+  </g>
+
+  <!-- scarf -->
+  <path d="M164 190c10 10 62 10 72 0l5 16c-14 12-68 12-82 0z" fill="url(#suit)"/>
+  <path d="M232 201l18 46-14 6-18-46z" fill="url(#suit)"/>
+  <path d="M238 242l18 2M242 252l18 2" stroke="#f5c451" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- face -->
+  <circle cx="184" cy="208" r="5" fill="#3b4a4f"/><circle cx="216" cy="208" r="5" fill="#3b4a4f"/>
+  <circle cx="186" cy="206" r="1.7" fill="#fff"/><circle cx="218" cy="206" r="1.7" fill="#fff"/>
+  <path d="M188 222c8 8 20 8 24 0" stroke="#b5654a" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="168" cy="220" rx="8" ry="5" fill="#e07070" opacity=".45"/>
+  <ellipse cx="232" cy="220" rx="8" ry="5" fill="#e07070" opacity=".45"/>
+
+  <!-- santa hat -->
+  <path d="M142 158c-10-34 12-56 42-56 26 0 44 16 48 40 2 10-4 16-12 16l-72 4c-4 0-6-2-6-4z" fill="url(#suit)"/>
+  <path d="M134 154c-2 12 4 20 14 20l82-4c10 0 14-8 10-16-4-8-12-12-22-10l-72 4c-6 0-10 2-12 6z" fill="#fff8ec"/>
+  <path d="M230 106c12-12 26-8 30 2 3 10-5 18-17 17 4 7 1 13-4 15" fill="url(#suit)"/>
+  <circle cx="242" cy="144" r="11" fill="#fff8ec"/>
+
+  <!-- arms -->
+  <g stroke="#7a4a24" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M150 268c-22-4-38-18-46-34M106 236l-14-12M106 236l18 2"/>
+    <path d="M250 268c22-4 38-18 46-34M294 236l14-12M294 236l-18 2"/>
+  </g>
+
+  <!-- glowing gift -->
+  <ellipse cx="200" cy="330" rx="80" ry="48" fill="url(#glow)"/>
+  <g transform="rotate(-4 200 326)">
+    <rect x="170" y="304" width="60" height="48" rx="7" fill="#3fae2a"/>
+    <rect x="194" y="304" width="12" height="48" fill="#f5c451"/>
+    <rect x="170" y="320" width="60" height="11" fill="#f5c451"/>
+    <path d="M200 304c-11-17-28-13-26 0zM200 304c11-17 28-13 26 0z" fill="#f5c451"/>
+    <circle cx="200" cy="304" r="6" fill="#e8b93c"/>
+    <g fill="#b9ff7a" opacity=".9">
+      <circle cx="180" cy="312" r="2"/><circle cx="220" cy="340" r="2"/><circle cx="208" cy="316" r="1.6"/>
+    </g>
+  </g>
+  <circle cx="160" cy="302" r="12" fill="#f4f8f9"/>
+  <circle cx="240" cy="302" r="12" fill="#f4f8f9"/>
+
+  <!-- warning sparks -->
+  <g fill="#f5c451">
+    <path d="M318 292l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+    <path d="M82 276l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+  </g>
+</svg>
